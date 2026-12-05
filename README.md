@@ -14,6 +14,10 @@ tests/smoke.spec.js     browser tests on desktop and phone sizes
 .github/workflows/      test and deploy pipeline
 ```
 
+## Images and icons
+
+Every image and icon has a fixed address. See **ASSETS.md**, or run `npm run assets` to see which are still missing.
+
 ## Run it on your computer
 
 ```bash
