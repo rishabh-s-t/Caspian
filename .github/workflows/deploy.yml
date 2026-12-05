@@ -37,9 +37,16 @@ jobs:
     permissions:
       contents: read
       deployments: write
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
+      - name: Cloudflare not connected yet
+        if: env.HAS_CF != 'true'
+        run: echo "::notice::Skipping deploy. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repo Settings > Secrets to turn on deploys."
       - uses: actions/checkout@v4
+        if: env.HAS_CF == 'true'
       - name: Deploy to Cloudflare Pages
+        if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
