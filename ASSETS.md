@@ -14,7 +14,9 @@ Run `npm run assets` to see which files are still missing.
 | `wordmark-dark.png` | Full wordmark, white text, for the dark footer (already in place) | ≥ 1200 px wide |
 | `logomark.svg` | Logo mark only (already in place) | — |
 | `og.jpg` | Share image shown on WhatsApp / social links | 1200 × 630 |
-| `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser and phone icons (made from your logomark; replace if you like) | 32, 180, 512 |
+| `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser-tab and phone icons (made from your logomark) | 32, 180, 512 |
+
+Also `public/favicon.ico` (browser tab icon, made from the logomark).
 
 ## Home page — `public/assets/home/`
 | File | What | Shape |
@@ -33,6 +35,9 @@ Run `npm run assets` to see which files are still missing.
 | `stock.jpg` | Toner and spares on shelves | 4:3 |
 | `shopfront.jpg` | Shop front with signboard | 4:3 |
 
+## Category tiles — `public/assets/categories/` (Shop by category page)
+`copiers.jpg` · `printers.jpg` · `refurbished.jpg` · `brand-new.jpg` · `black-white.jpg` · `colour.jpg` · `toner-spares.jpg` · `subscriptions.jpg` · `repair-amc.jpg` (16:10)
+
 ## Brand logos — `public/assets/brands/`
 `canon.svg` · `konica-minolta.svg` · `kyocera.svg` (single colour, from each brand's official media page)
 
@@ -40,6 +45,9 @@ Run `npm run assets` to see which files are still missing.
 | File | Where it shows |
 |---|---|
 | `menu.svg` | Phone menu button |
+| `search.svg` | Search button in the header |
+| `chevron-down.svg` | Arrow next to Shop By Category |
+| `categories.svg` | Bottom bar: Categories |
 | `close.svg` | Close button in the phone menu |
 | `inquiry.svg` | Inquiry list (header and bottom bar) |
 | `home.svg` | Bottom bar: Home |

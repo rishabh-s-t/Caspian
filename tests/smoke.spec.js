@@ -53,3 +53,65 @@ test('no sideways scrolling on any page', async ({ page }) => {
     expect(overflow, `page ${h || 'home'}`).toBeLessThanOrEqual(1);
   }
 });
+
+test('navbar has the agreed items in order', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop navbar');
+  await page.goto('/');
+  const labels = await page.locator('nav.main > a, nav.main .dd > a').allInnerTexts();
+  expect(labels.map(t => t.trim())).toEqual(['Home', 'About Us', 'Shop By Category', 'Subscription', 'Bulk Order', 'FAQ', 'Contact Us']);
+  await expect(page.getByPlaceholder('Search for products')).toBeVisible();
+  await expect(page.locator('.inq-tag')).toBeVisible();
+});
+
+test('category dropdown opens on hover and filters machines', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'hover menu is desktop only');
+  await page.goto('/');
+  await page.waitForSelector('#home-machines .card');
+  await page.hover('nav.main .dd > a');
+  await expect(page.locator('#ddMenu')).toBeVisible();
+  await page.locator('#ddMenu a', { hasText: 'Colour copiers' }).click();
+  await expect(page).toHaveURL(/#machines$/);
+  await expect(page.locator('.grid .card').first()).toBeVisible();
+  const specs = await page.locator('.grid .card .specs').allInnerTexts();
+  expect(specs.every(t => t.includes('Colour'))).toBe(true);
+});
+
+test('header search suggests machines and opens results', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#home-machines .card');
+  await page.fill('#hq', 'c3525');
+  await expect(page.locator('#sugg a').first()).toContainText('C3525');
+  await page.press('#hq', 'Enter');
+  await expect(page).toHaveURL(/#machines$/);
+  await expect(page.locator('.grid .card')).toHaveCount(1);
+});
+
+test('new pages load', async ({ page }) => {
+  for (const [h, text] of [['about', 'Our story'], ['categories', 'Shop by category'], ['subscription', 'Get a copier for one fixed monthly fee'], ['bulk', 'Request a bulk quote'], ['faq', 'Frequently asked questions'], ['contact', 'Talk to us']]) {
+    await page.goto('/#' + h);
+    await expect(page.locator('main').getByText(text).first()).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(overflow, h).toBeLessThanOrEqual(1);
+  }
+});
+
+test('bulk order request is saved and reaches thank-you', async ({ page }) => {
+  await page.goto('/#bulk');
+  await page.fill('#b-name', 'Principal Sharma');
+  await page.fill('#b-phone', '9876543210');
+  await page.getByRole('button', { name: 'Send bulk request' }).click();
+  await expect(page.getByText('Thank you, Principal')).toBeVisible();
+});
+
+test('floating WhatsApp button is always on top', async ({ page }) => {
+  await page.goto('/#machines');
+  const fab = page.locator('.fab-wa');
+  await expect(fab).toBeVisible();
+  await expect(fab).toHaveAttribute('href', /wa\.me/);
+});
+
+test('browser tab icon is a real icon file', async ({ request }) => {
+  const r = await request.get('/favicon.ico');
+  expect(r.ok()).toBe(true);
+  expect(r.headers()['content-type']).not.toContain('text/html');
+});

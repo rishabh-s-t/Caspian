@@ -4,11 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const cat = JSON.parse(readFileSync('public/data/catalogue.json', 'utf8'));
 const groups = {
-  'Logo and brand': ['brand/wordmark-header.png', 'brand/wordmark-light.png', 'brand/wordmark-dark.png', 'brand/og.jpg', 'brand/favicon-32.png', 'brand/apple-touch-icon.png'],
+  'Logo and brand': ['brand/wordmark-header.png', 'brand/wordmark-light.png', 'brand/wordmark-dark.png', 'brand/og.jpg', 'brand/favicon-32.png', 'brand/icon.svg', '../favicon.ico', 'brand/apple-touch-icon.png'],
   'Home page': ['home/hero.jpg', 'home/refurbished.jpg', 'home/new.jpg', 'home/buy.jpg', 'home/subscribe.jpg'],
   'About / trust': ['about/team.jpg', 'about/workshop.jpg', 'about/stock.jpg', 'about/shopfront.jpg'],
+  'Category tiles': ['copiers', 'printers', 'refurbished', 'brand-new', 'black-white', 'colour', 'toner-spares', 'subscriptions', 'repair-amc'].map(n => `categories/${n}.jpg`),
   'Brand logos': ['brands/canon.svg', 'brands/konica-minolta.svg', 'brands/kyocera.svg'],
-  'Icons': ['menu', 'close', 'inquiry', 'home', 'machines', 'whatsapp', 'arrow-right', 'school', 'legal', 'shop', 'office', 'hotel'].map(n => `icons/${n}.svg`),
+  'Icons': ['menu', 'close', 'search', 'chevron-down', 'categories', 'inquiry', 'home', 'machines', 'whatsapp', 'arrow-right', 'school', 'legal', 'shop', 'office', 'hotel'].map(n => `icons/${n}.svg`),
 };
 groups['Machine photos'] = cat.machines.flatMap(m => [1, 2, 3, 4].map(n => `machines/${m.id}/${n}.jpg`));
 
