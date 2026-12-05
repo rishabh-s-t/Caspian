@@ -1,0 +1,12 @@
+// Cloudflare Workers config. Cloudflare builds and deploys this repo on every push
+// (Workers Builds, connected in the Cloudflare dashboard).
+{
+  "name": "caspian",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    // any unknown path (e.g. /admin) serves index.html, which routes it
+    "not_found_handling": "single-page-application"
+  }
+}

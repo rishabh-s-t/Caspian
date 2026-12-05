@@ -8,7 +8,8 @@ public/                 everything that gets published
   data/catalogue.json   machines, prices and contact settings
   assets/               logo and, later, photos
   _headers              security and caching headers for Cloudflare
-scripts/validate.mjs    catalogue checks (run before every deploy)
+scripts/validate.mjs    catalogue checks
+wrangler.jsonc          Cloudflare Workers config (serves public/)
 tests/smoke.spec.js     browser tests on desktop and phone sizes
 .github/workflows/      test and deploy pipeline
 ```
@@ -23,26 +24,15 @@ npm test               # catalogue checks + browser tests
 
 ## How deploys work
 
-Every push to GitHub runs the checks. If they pass:
-
-- a push to `main` updates the live site
-- any other branch or pull request gets its own preview link, so you can review changes before they go live
-
-If a check fails (for example a new machine marked "new" with a page count, or a struck-out price lower than the selling price), nothing is deployed.
+- **Cloudflare Workers Builds** is connected to this repo. Every push to `main` builds and updates the live site (`caspian.rishabhtomar2014.workers.dev`, later `caspian.in`). Other branches get a preview link.
+- **GitHub Actions** (`.github/workflows/tests.yml`) runs the catalogue checks and browser tests on every push. A red ❌ on a commit means something is wrong.
+- To stop a bad catalogue from going live, set the Worker's build command to `npm ci && npm run validate`: in Cloudflare, go to Workers & Pages → caspian → Settings → Build → Build command. The build then fails, and nothing deploys, if the data has mistakes.
 
 Until the database and admin login are built, you can change machines and prices by editing `public/data/catalogue.json` on github.com (pencil icon → Commit). The site updates about a minute later.
 
-## One-time setup
+## Custom domain
 
-1. **GitHub:** create a private repository and push this folder to it.
-2. **Cloudflare:** create a free account, then create the Pages project once:
-   ```bash
-   npx wrangler login
-   npx wrangler pages project create caspian-print --production-branch=main
-   ```
-3. **API token:** in Cloudflare, go to My Profile → API Tokens → Create Token → Custom token, with the permission *Account → Cloudflare Pages → Edit*. Copy your Account ID from the Cloudflare dashboard.
-4. **GitHub secrets:** in the repo, go to Settings → Secrets and variables → Actions, and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-5. **Domain:** in the Pages project, open Custom domains and add `caspian.in`.
+In Cloudflare, go to Workers & Pages → caspian → Settings → Domains & Routes → Add → Custom domain, and enter `caspian.in`. The domain must be added to this Cloudflare account first.
 
 ## Next phase
 
