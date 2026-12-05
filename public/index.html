@@ -151,8 +151,9 @@ main{min-height:60vh}
 .spot .art svg{width:86%;height:auto}
 .spot-name{font:700 16px var(--acc);color:var(--ink);text-decoration:none}
 /* brands */
-.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .brands .ph>img{object-fit:contain;padding:12px 18%}
+.brands .ph>img[src*="konica"]{padding:8px 6%}
 .brands div{background:#fff;border:1px solid var(--line);border-radius:10px;height:64px;display:grid;place-items:center;font:700 18px var(--acc);color:var(--slate);text-align:center}
 /* condition + buy/subscribe tiles */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -332,7 +333,9 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .slide p{font-size:16px}
   .slide-art .frame{max-width:320px;margin:0 auto}
   .spot{padding:12px}
-  .brands div{height:52px;font-size:15px}
+  .brands{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .brands div{height:52px;font-size:15px;grid-column:span 2}
+  .brands div:nth-child(4){grid-column:2/span 2}
   .duo{grid-template-columns:minmax(0,1fr)}
   .duo article{padding:22px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -575,7 +578,7 @@ function home() {
     </section>
     ${spot ? `<aside class="spot" aria-label="Spotlight offer"><a class="art" href="#m-${esc(spot.id)}" tabindex="-1" aria-hidden="true">${ph(photo(spot, 1), art(spot.category), spot.name)}</a><div><div class="kicker">Spotlight offer</div>${condBadge(spot)}<p style="margin:8px 0 4px"><a class="spot-name" href="#m-${esc(spot.id)}">${esc(spot.name)}</a></p>${priceBlock(spot)}${spot.sub ? `<div class="sub">or ${inr(spot.sub)}/month</div>` : ''}</div></aside>` : ''}
   </div>
-  <div class="wrap"><div class="brands" aria-label="Brands we sell and service">${[['canon', 'Canon'], ['konica-minolta', 'Konica Minolta'], ['kyocera', 'Kyocera']].map(([f, n]) => `<div>${ph(`assets/brands/${f}.svg`, `<span>${n}</span>`, n)}</div>`).join('')}</div></div>
+  <div class="wrap"><div class="brands" aria-label="Brands we sell and service">${[['canon', 'Canon'], ['konica-minolta', 'Konica Minolta'], ['kyocera', 'Kyocera'], ['ricoh', 'Ricoh'], ['hp', 'HP']].map(([f, n]) => `<div>${ph(`assets/brands/${f}.svg`, `<span>${n}</span>`, n)}</div>`).join('')}</div></div>
 
   <section class="sec"><div class="wrap">
     <div class="sec-h"><div><h2>Refurbished or brand new</h2><p>Both are tested, installed and serviced by our team. Every listing says clearly which one it is.</p></div></div>
@@ -828,7 +831,7 @@ let tab = 'machines', editId = null, delArm = null;
 const PW_HASH = 'b6769799f53ffa29e3520cdd62c94ac05667d6724b0f0a42a671931b93031631';
 let authed = false; try { authed = sessionStorage.getItem(KEY + '-auth') === '1'; } catch(e) {}
 const sha = async t => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
-const FIELDS = [['name','Model name','text'],['brand','Brand','sel',['Canon','Konica Minolta','Kyocera','Other']],['condition','Condition','sel',['refurbished','new']],['category','Type','sel',['Photocopier','Printer','Toner','Spares']],['colour','Print','sel',['Mono','Colour']],['paper','Paper size','sel',['A3','A4','']],['speed','Speed (ppm)','num'],['functions','Functions','text'],['price','Price (₹, 0 = ask)','num'],['compareAt','Compare price: new price (refurbished) or MRP (new)','num'],['sub','Subscription from (₹/month, 0 = none)','num'],['term','Minimum term (months)','num'],['meter','Page count (refurbished only)','text'],['warranty','Warranty','text'],['stock','Stock','sel',['in','order','sold']],['serviced','Work done (refurbished only)','text','wide'],['desc','Description','area','wide']];
+const FIELDS = [['name','Model name','text'],['brand','Brand','sel',['Canon','Konica Minolta','Kyocera','Ricoh','HP','Other']],['condition','Condition','sel',['refurbished','new']],['category','Type','sel',['Photocopier','Printer','Toner','Spares']],['colour','Print','sel',['Mono','Colour']],['paper','Paper size','sel',['A3','A4','']],['speed','Speed (ppm)','num'],['functions','Functions','text'],['price','Price (₹, 0 = ask)','num'],['compareAt','Compare price: new price (refurbished) or MRP (new)','num'],['sub','Subscription from (₹/month, 0 = none)','num'],['term','Minimum term (months)','num'],['meter','Page count (refurbished only)','text'],['warranty','Warranty','text'],['stock','Stock','sel',['in','order','sold']],['serviced','Work done (refurbished only)','text','wide'],['desc','Description','area','wide']];
 const optLabel = o => ({in:'In stock', order:'On order', sold:'Sold (hidden)', '':'Not applicable', refurbished:'Refurbished', new:'Brand new', Mono:'Black & white'}[o] ?? o);
 function admin() {
   if (!authed) return `<div class="wrap admin" style="max-width:460px"><form id="loginForm" class="panel" novalidate><h1 style="font-size:32px;margin-bottom:14px">Admin sign-in</h1><div class="field"><label for="pw">Password</label><input id="pw" name="pw" type="password" autocomplete="current-password"><span class="err" id="e-pw" role="alert"></span></div><button class="btn" type="submit" style="width:100%">Sign in</button><p class="small-note">Mock-up password: caspian2026. On the real site, /admin is locked by Cloudflare Access before this page even loads.</p></form></div>`;
