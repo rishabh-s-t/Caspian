@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caspian Print Solutions · Refurbished and new copiers in Indore</title>
+<meta name="description" content="Refurbished and brand-new Canon, Konica Minolta and Kyocera copiers. Buy or subscribe, with service across Madhya Pradesh.">
+<meta name="theme-color" content="#0B2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75,600;75,700;75,800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE   trustworthy local business: calm, clear, honest about refurbished vs new
+   IDEA    a well-run service counter: every machine on show, a price tag, a way to ask
+   COLOUR  mist ground, navy ink, Caspian blue accent; WhatsApp green only on WhatsApp
+   TYPE    Open Sans Condensed headings, Arial product/small titles, PT Sans body
+   LAYOUT  desktop: rail + hero + offer rows. phone: centred logo bar, drawer, bottom tab bar (Ficusa-style) */
+:root{color-scheme:light;--navy:#0B2545;--blue:#1EAEFF;--blue-ink:#0A6FB0;--mist:#F5F9FD;--sky:#E7F3FC;--line:#DCE3EA;--slate:#4B5563;--ink:#0F1B2D;--wa:#128C4A;--save:#0F7A3D;--warn:#A85A00;--new:#0A6FB0;--head:"Open Sans","Arial Narrow",Arial,sans-serif;--acc:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.55 "PT Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-stretch:75%;font-weight:700;line-height:1.05;margin:0;color:var(--ink);text-wrap:balance}
+a{color:var(--blue-ink)}
+button,input,select,textarea{font:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.wa{background:var(--wa);border-color:var(--wa)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn.light{background:#fff;color:var(--navy);border-color:#fff}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.notice{background:var(--navy);color:#cfe6f7;font-size:13px;text-align:center;padding:8px 12px}
+.notice b{color:#fff}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{display:block;height:38px;width:auto}
+nav.main{display:flex;gap:4px;flex:1}
+nav.main a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border-radius:8px}
+nav.main a[aria-current=page]{background:var(--sky);color:var(--navy)}
+.hdr-actions{display:flex;gap:10px;align-items:center}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--blue);color:var(--navy);font-size:12px;font-weight:800;padding:0 6px}
+[hidden]{display:none!important}
+.icb.icon-only{display:none}
+.icb{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:10px;position:relative;text-decoration:none}
+.icb .count{position:absolute;top:2px;right:0;min-width:18px;height:18px;font-size:11px}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.on{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(11,37,69,.45);border:0;width:100%}
+.drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(320px,86vw);background:#fff;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.drawer .panel a{display:block;padding:12px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
+.drawer .panel a:hover{background:var(--sky)}
+.drawer h4{margin:14px 10px 4px;font:700 12px var(--acc);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+/* bottom tab bar (phone) */
+.tabbar{display:none}
+main{min-height:60vh}
+.sec{padding:56px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px)}
+.sec-h p{margin:6px 0 0;color:var(--slate)}
+/* hero */
+.hero{display:grid;grid-template-columns:240px minmax(0,1fr) 280px;gap:16px;padding:20px 0 28px}
+.rail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.rail a{flex:none;display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.rail a:hover{background:var(--sky)}
+.rail .dot{width:8px;height:8px;border-radius:2px;background:var(--blue);flex:none}
+.slide{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#fff 0%,var(--sky) 70%);border:1px solid var(--line);padding:32px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:16px;min-height:340px}
+.slide h1{font-size:clamp(34px,3.4vw,44px)}
+.slide p{color:var(--slate);margin:12px 0 22px;font-size:17px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.pill-label{display:inline-block;font:700 13px var(--acc);color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.spot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.spot .art{background:var(--navy);border-radius:10px;padding:10px;display:grid;place-items:center}
+.spot-name{font:700 16px var(--acc);color:var(--ink);text-decoration:none}
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.brands div{background:#fff;border:1px solid var(--line);border-radius:10px;height:64px;display:grid;place-items:center;font:700 18px var(--acc);color:var(--slate);text-align:center}
+/* condition + buy/subscribe tiles */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duo article{border-radius:16px;padding:28px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.duo article.dark{background:var(--navy);color:#dcecf8;border-color:var(--navy)}
+.duo article.dark h3{color:#fff}
+.duo h3{font:700 24px var(--acc);margin-bottom:6px}
+.duo ul{margin:14px 0 20px;padding-left:20px}
+.duo li{margin:4px 0}
+.duo .btn{align-self:flex-start;margin-top:auto}
+.kicker{font:700 12px var(--acc);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:8px}
+.dark .kicker{color:var(--blue)}
+/* segmented control */
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;font:700 14px var(--acc);color:var(--slate);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.card .pic{position:relative;background:var(--sky);aspect-ratio:4/3;display:grid;place-items:center;text-decoration:none}
+.card .pic svg{width:80%;height:auto}
+.badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;font:700 12px var(--acc);padding:4px 9px;border-radius:999px;background:#fff;color:var(--navy);border:1px solid var(--line);white-space:nowrap}
+.badge.ref{background:var(--navy);color:#fff;border-color:var(--navy)}
+.badge.new{background:#fff;color:var(--new);border:1.5px solid var(--new)}
+.badge.order{color:var(--warn)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:700 17px/1.25 var(--acc)}
+.card h3 a{color:var(--ink);text-decoration:none}
+.specs{font-size:15px;color:var(--slate)}
+.price{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.price .now{font:700 22px var(--acc);color:var(--ink);white-space:nowrap}
+.price s{color:var(--slate);font-size:14px;white-space:nowrap}
+.price .save{font:700 13px var(--acc);color:var(--save);white-space:nowrap}
+.sub{font-size:15px;color:var(--navy);font-weight:700}
+.card .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card .acts .btn{flex:1}
+.icon-btn{width:44px;flex:none!important;padding:0}
+/* industries */
+.ind{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ind li{display:flex;align-items:center;gap:18px;padding:20px 24px;border-bottom:1px solid var(--line);font:700 18px var(--acc);color:var(--slate)}
+.ind li span{flex:1}
+.ind li:last-child{border-bottom:0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.stat b{display:block;font:700 40px var(--head);font-stretch:75%;color:var(--navy)}
+.stat span{color:var(--slate);font-size:15px}
+.small-note{font-size:14px;color:var(--slate);margin-top:10px}
+.why{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;color:var(--slate)}
+.why b{display:block;color:var(--ink);font:700 15px var(--acc);margin-bottom:4px}
+.band{background:var(--navy);color:#cfe6f7;padding:56px 0}
+.band h2{color:#fff;font-size:clamp(30px,3.6vw,44px)}
+.band .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer{background:#071A33;color:#9fb6cc;padding:40px 0 24px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font:700 15px var(--acc)}
+footer a{color:#cfe6f7;text-decoration:none;display:block;margin:6px 0}
+footer .legal{border-top:1px solid #16304f;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* catalogue */
+.cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:24px 0 56px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start;position:sticky;top:90px}
+.filters summary{font:700 16px var(--acc);min-height:32px;cursor:pointer}
+.filters h3{font:700 15px var(--acc);margin:14px 0 6px}
+.filters label{display:flex;gap:8px;align-items:center;font-size:16px;padding:5px 0;cursor:pointer}
+.filters input{width:18px;height:18px;flex:none}
+.toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.toolbar select,.toolbar input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:16px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:40px;text-align:center;color:var(--slate)}
+.linkbtn{background:none;border:0;color:var(--blue-ink);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px}
+/* machine page */
+.crumbs{font-size:15px;color:var(--slate);padding:20px 0 8px}
+.crumbs a{text-decoration:none}
+.pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding-bottom:40px}
+.gallery{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.gallery .main{background:var(--sky);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center}
+.gallery .main svg{width:80%;height:auto}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.thumbs div{background:var(--sky);border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;font-size:13px;color:var(--slate);text-align:center}
+.info h1{font:700 clamp(24px,2.6vw,32px)/1.15 var(--acc);margin:10px 0 6px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;border:0;padding:0}
+.opt legend{font-weight:700;margin-bottom:8px}
+.opt label{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;position:relative}
+.opt input{position:absolute;opacity:0}
+.opt label:has(input:checked){border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.opt label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.opt label:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt b{display:block;font:700 15px var(--acc)}
+.opt .big{font:700 24px var(--acc);display:block;margin-top:4px}
+.opt small{display:block;font-size:14px;color:var(--slate)}
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.report h3{font:700 17px var(--acc);margin-bottom:8px}
+.report ul{margin:0;padding-left:20px}
+table.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+table.spec th,table.spec td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:16px}
+table.spec th{width:40%;color:var(--slate);font:700 15px var(--acc)}
+.pdp-bar{display:none}
+/* inquiry */
+.inq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:28px 0 56px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line b{font:700 16px var(--acc)}
+.line .thumb{background:var(--sky);border-radius:8px;aspect-ratio:1;display:grid;place-items:center}
+.line .thumb svg{width:90%;height:auto}
+.line .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.line select,.line input{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:16px;background:#fff}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:15px}
+.field input,.field select,.field textarea{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+.field .err{color:#B42318;font-size:14px}
+/* admin */
+.admin{padding:24px 0 56px}
+.adm-note{background:#FFF7E6;border:1px solid #F3D9A4;color:#6B4500;border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scroll{overflow-x:auto}
+table.adm{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+table.adm th,table.adm td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.adm th{font-size:13px;color:var(--slate);font-weight:700;background:var(--mist);white-space:nowrap}
+table.adm td.num,table.adm th.num{text-align:right;white-space:nowrap}
+table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.form-grid .wide{grid-column:1/-1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70}
+.toast.on{opacity:1}
+.sample{font-size:14px;color:var(--slate);text-align:center;padding:10px 0 0}
+
+/* ---------- tablet ---------- */
+@media(max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .rail{display:flex;overflow-x:auto;gap:6px;padding:6px;scrollbar-width:none}
+  .rail a{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .spot{flex-direction:row;align-items:center}
+  .spot .art{width:42%;flex:none}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---------- phone ---------- */
+@media(max-width:820px){
+  html{scroll-padding-top:80px}
+  body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 14px}
+  .notice{font-size:12px;padding:6px 10px}
+  .bar{min-height:60px;gap:8px;display:grid;grid-template-columns:44px 1fr 44px}
+  .logo{justify-self:center}
+  .logo img{height:30px}
+  nav.main,.hdr-actions{display:none}
+  .icb.icon-only{display:grid}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font:700 12px var(--acc);color:var(--slate);text-decoration:none;position:relative}
+  .tabbar a[aria-current=page]{color:var(--navy)}
+  .tabbar a[aria-current=page] svg{stroke:var(--blue-ink)}
+  .tabbar a.wa-tab{color:var(--wa)}
+  .tabbar .count{position:absolute;top:4px;left:calc(50% + 4px);min-width:18px;height:18px;font-size:11px}
+  .sec{padding:36px 0}
+  .sec-h{margin-bottom:16px}
+  .hero{padding:12px 0 20px;gap:12px}
+  .slide{grid-template-columns:minmax(0,1fr);padding:22px 18px;min-height:0;text-align:center}
+  .slide .ctas{justify-content:center}
+  .slide p{font-size:16px}
+  .slide-art svg{width:220px;height:auto}
+  .spot{padding:12px}
+  .brands div{height:52px;font-size:15px}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo article{padding:22px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card .body{padding:10px 10px 12px;gap:4px}
+  .card h3{font-size:15px}
+  .card .specs{font-size:13px}
+  .price .now{font-size:18px}
+  .price s,.price .save{font-size:12px}
+  .sub{font-size:13px}
+  .card .acts{gap:6px}
+  .card .acts .btn{min-height:40px;font-size:13px;padding:0 8px}
+  .card .acts .icon-btn{width:40px}
+  .badge{font-size:11px;padding:3px 7px}
+  .badges{left:6px;top:6px}
+  .ind li{padding:16px;font-size:16px;gap:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{padding:16px}
+  .stat b{font-size:32px}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .band{padding:40px 0}
+  footer{padding-bottom:20px}
+  footer .cols{grid-template-columns:minmax(0,1fr)}
+  .cat{grid-template-columns:minmax(0,1fr);padding-top:14px;gap:12px}
+  .filters{position:static;padding:12px 14px}
+  .toolbar{align-items:stretch}
+  .toolbar > div:last-child{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:0 8px}
+  .pdp,.inq{grid-template-columns:minmax(0,1fr);gap:16px}
+  .gallery{padding:12px}
+  .opt .big{font-size:20px}
+  .pdp-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:31;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+  .pdp-bar .btn{flex:1}
+  body.on-pdp .tabbar,body:not(.on-pdp) .pdp-bar{display:none}
+  .line{grid-template-columns:56px minmax(0,1fr)}
+  .line .linkbtn{grid-column:2;justify-self:start;min-height:36px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .toast{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="notice"><b>Refurbished</b> &amp; <b>brand-new</b> copiers · Buy or subscribe · Service across Madhya Pradesh</div>
+<header class="top">
+  <div class="wrap bar">
+    <button class="icb icon-only" type="button" data-menu aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#home"><img src="assets/wordmark-light.png" alt="Caspian Print Solutions" width="171" height="38"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#home" data-r="home">Home</a>
+      <a href="#machines" data-r="machines">Machines</a>
+      <a href="#home-subscribe" data-r="sub">Subscribe</a>
+      <a href="#home-service" data-r="svc">Service</a>
+      <a href="#home-contact" data-r="contact">Contact</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn ghost sm" href="#inquiry">Inquiry list <span class="count" data-cnt>0</span></a>
+      <a class="btn wa sm" data-wa="Hi, I found you on your website." href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <a class="icb icon-only" href="#inquiry" aria-label="Inquiry list"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="count" data-cnt>0</span></a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="scrim" type="button" data-menu-close aria-label="Close menu" tabindex="-1"></button>
+  <nav class="panel" aria-label="Menu">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><img src="assets/wordmark-light.png" alt="" height="30" style="height:30px;width:auto"><button class="icb" type="button" data-menu-close aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <a href="#home">Home</a><a href="#machines">All machines</a><a href="#inquiry">Inquiry list</a>
+    <h4>Shop</h4>
+    <a href="#machines" data-go="cond:refurbished">Refurbished machines</a>
+    <a href="#machines" data-go="cond:new">Brand-new machines</a>
+    <a href="#machines" data-go="colour:Mono">Black &amp; white copiers</a>
+    <a href="#machines" data-go="colour:Colour">Colour copiers</a>
+    <a href="#machines" data-go="cat:Toner">Toner &amp; spares</a>
+    <h4>Company</h4>
+    <a href="#home-subscribe">Subscriptions</a><a href="#home-service">Service &amp; AMC</a><a href="#home-contact">Contact</a>
+    <a class="btn wa" style="margin-top:14px;color:#fff;text-align:center;display:flex" data-wa="Hi, I found you on your website." href="#" target="_blank" rel="noopener">WhatsApp us</a>
+  </nav>
+</div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="assets/wordmark-dark.png" alt="Caspian Print Solutions" width="216" height="48" style="display:block;height:48px;width:auto"><p data-set="tagline" style="margin-top:12px"></p><p data-set="city"></p></div>
+      <div><h4>Machines</h4><a href="#machines" data-go="cond:refurbished">Refurbished</a><a href="#machines" data-go="cond:new">Brand new</a><a href="#machines" data-go="colour:Colour">Colour copiers</a><a href="#machines" data-go="cat:Toner">Toner &amp; spares</a></div>
+      <div><h4>Company</h4><a href="#home-service">Service &amp; AMC</a><a href="#home-subscribe">Subscriptions</a><a href="#home-contact">Contact</a></div>
+      <div><h4>Get in touch</h4><span data-set="phone"></span><a id="ftMail" href="#"></a></div>
+    </div>
+    <div class="legal"><span>© 2026 Caspian Print Solutions. Refurbished machines are clearly marked; they are never sold as new.</span><span>GSTIN shown here</span></div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick links">
+  <a href="#home" data-t="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#machines" data-t="machines"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Machines</a>
+  <a href="#inquiry" data-t="inquiry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="count" data-cnt>0</span>Inquiry</a>
+  <a class="wa-tab" data-wa="Hi, I found you on your website." href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</a>
+</nav>
+<div class="pdp-bar" id="pdpBar"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY = 'caspian-mock-v2';
+let S = null;
+let list = [];
+try { list = JSON.parse(localStorage.getItem(KEY + '-list')) || []; } catch(e) {}
+/* Data layer. The page holds no machine data: it loads data/catalogue.json.
+   Mock: admin saves are kept in this browser. Real build: GET /api/machines, POST /api/admin/* after login. */
+const api = {
+  async load() {
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+    if (local && local.machines) return local;
+    const r = await fetch('data/catalogue.json', {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(KEY + '-list', JSON.stringify(list)); } catch(e) {} };
+
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const pct = m => m.compareAt > m.price && m.price ? Math.round((1 - m.price / m.compareAt) * 100) : 0;
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'machine';
+const wa = text => 'https://wa.me/' + String(S ? S.settings.wa : '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+const isNew = m => m.condition === 'new';
+const condBadge = m => isNew(m) ? '<span class="badge new">Brand new</span>' : '<span class="badge ref">Refurbished</span>';
+const cmpLabel = m => isNew(m) ? 'MRP' : 'New';
+const app = document.getElementById('app');
+const toastEl = document.getElementById('toast');
+let tTimer; const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove('on'), 1800); };
+
+/* placeholder drawings until real photos arrive */
+function art(cat) {
+  if (cat === 'Printer') return `<svg viewBox="0 0 220 165" aria-hidden="true"><rect x="40" y="58" width="140" height="70" rx="8" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="58" y="40" width="104" height="22" rx="4" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="62" y="104" width="96" height="12" rx="3" fill="#E7F3FC" stroke="#9AA9BB"/><rect x="150" y="70" width="20" height="10" rx="2" fill="#1EAEFF"/><rect x="40" y="128" width="140" height="8" rx="3" fill="#C9D5E2"/></svg>`;
+  if (cat === 'Toner') return `<svg viewBox="0 0 220 165" aria-hidden="true"><rect x="30" y="66" width="160" height="38" rx="12" fill="#0B2545"/><rect x="150" y="70" width="34" height="30" rx="8" fill="#1EAEFF"/><rect x="44" y="78" width="60" height="6" rx="3" fill="#6E86A3"/><rect x="30" y="104" width="160" height="6" rx="3" fill="#C9D5E2"/></svg>`;
+  return `<svg viewBox="0 0 220 165" aria-hidden="true"><rect x="48" y="44" width="124" height="96" rx="8" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="42" y="30" width="136" height="18" rx="5" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="132" y="52" width="30" height="14" rx="3" fill="#0B2545"/><circle cx="154" cy="59" r="3" fill="#1EAEFF"/><rect x="58" y="88" width="104" height="18" rx="3" fill="#E7F3FC" stroke="#9AA9BB"/><rect x="58" y="112" width="104" height="18" rx="3" fill="#E7F3FC" stroke="#9AA9BB"/><rect x="48" y="140" width="124" height="10" rx="3" fill="#C9D5E2"/><rect x="178" y="70" width="18" height="6" rx="2" fill="#fff" stroke="#9AA9BB"/></svg>`;
+}
+const waIcon = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const visible = () => S.machines.filter(m => !m.hidden && m.stock !== 'sold');
+const specLine = m => [m.paper, m.colour === 'Colour' ? 'Colour' : m.category === 'Toner' ? '' : 'B&W', m.speed ? m.speed + ' ppm' : '', m.category === 'Toner' ? m.functions : ''].filter(Boolean).map(esc).join(' · ');
+
+function priceBlock(m) {
+  if (!m.price) return `<div class="price"><span class="now">Ask for price</span></div>`;
+  const p = pct(m);
+  return `<div class="price"><span class="now">${inr(m.price)}</span>${p ? `<s>${cmpLabel(m)} ${inr(m.compareAt)}</s><span class="save">Save ${p}%</span>` : ''}</div>`;
+}
+const waMsg = m => `Hi, I'm interested in the ${m.name} (${isNew(m) ? 'brand new' : 'refurbished'}, ref ${m.id}) listed on your website.`;
+function card(m) {
+  return `<article class="card">
+    <a class="pic" href="#m-${esc(m.id)}" tabindex="-1" aria-hidden="true">${art(m.category)}<span class="badges">${condBadge(m)}${m.stock === 'order' ? '<span class="badge order">On order</span>' : ''}</span></a>
+    <div class="body">
+      <h3><a href="#m-${esc(m.id)}">${esc(m.name)}</a></h3>
+      <div class="specs">${specLine(m)}</div>
+      ${priceBlock(m)}
+      ${m.sub ? `<div class="sub">or ${inr(m.sub)}/month</div>` : ''}
+      <div class="acts"><button class="btn sm" data-add="${esc(m.id)}">Add to inquiry</button><a class="btn wa sm icon-btn" href="${esc(wa(waMsg(m)))}" target="_blank" rel="noopener" aria-label="WhatsApp about ${esc(m.name)}">${waIcon}</a></div>
+    </div></article>`;
+}
+
+const IND = [['Schools &amp; Coaching Centres','M12 3 1 8.5 12 14l9-4.5V16h2V8.5L12 3Z'],['Legal &amp; CA Offices','M11 3h2v2.2l6.2 1.6-.5 1.9L13 7.3V19h4v2H7v-2h4V7.3L5.3 8.7l-.5-1.9L11 5.2V3Z'],['Shops &amp; Print Centres','M3.5 3h17l1.5 5.5c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3L3.5 3ZM4 13v8h7v-5h2v5h7v-8Z'],['Offices &amp; Businesses','M9 3h6a2 2 0 0 1 2 2v2h-2V5H9v2H7V5a2 2 0 0 1 2-2ZM2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Z'],['Hotels &amp; Hospitals','M4 2h16v20h-6v-4h-4v4H4V2Zm7 3v2H9v2h2v2h2V9h2V7h-2V5h-2Z']];
+
+let featCond = '';
+function home() {
+  const st = S.settings, all = visible();
+  const feat = all.filter(m => m.featured && (!featCond || m.condition === featCond));
+  const spot = all.find(m => m.featured) || all[0];
+  const nRef = all.filter(m => !isNew(m)).length, nNew = all.filter(isNew).length;
+  const maxSave = Math.max(0, ...all.filter(m => !isNew(m)).map(pct));
+  return `
+  <div class="wrap hero">
+    <nav class="rail" aria-label="Shop by">
+      <a href="#machines" data-go="cond:refurbished"><span class="dot"></span>Refurbished machines</a>
+      <a href="#machines" data-go="cond:new"><span class="dot"></span>Brand-new machines</a>
+      <a href="#machines" data-go="colour:Mono"><span class="dot"></span>Black &amp; white copiers</a>
+      <a href="#machines" data-go="colour:Colour"><span class="dot"></span>Colour copiers</a>
+      <a href="#machines" data-go="cat:Toner"><span class="dot"></span>Toner &amp; spares</a>
+      <a href="#home-subscribe"><span class="dot" style="background:var(--navy)"></span>Machine subscriptions</a>
+      <a href="#home-service"><span class="dot" style="background:var(--navy)"></span>Repair &amp; AMC</a>
+    </nav>
+    <section class="slide" aria-labelledby="hh">
+      <div><span class="pill-label">Canon · Konica Minolta · Kyocera</span>
+        <h1 id="hh">Office copiers, refurbished or brand new, installed and serviced by us</h1>
+        <p>Buy outright or subscribe with service and toner included. Our own technicians in ${esc(st.city.split(',')[0])}.</p>
+        <div class="ctas"><a class="btn" href="#machines">Browse machines</a><a class="btn wa" href="${esc(wa('Hi, I would like to know more about your machines.'))}" target="_blank" rel="noopener">${waIcon} WhatsApp us</a></div>
+      </div>
+      <div class="slide-art" style="display:grid;place-items:center">${art('Photocopier').replace('<svg ', '<svg width="300" ')}</div>
+    </section>
+    ${spot ? `<aside class="spot" aria-label="Spotlight offer"><a class="art" href="#m-${esc(spot.id)}" tabindex="-1" aria-hidden="true">${art(spot.category).replace('<svg ', '<svg width="100%" ')}</a><div><div class="kicker">Spotlight offer</div>${condBadge(spot)}<p style="margin:8px 0 4px"><a class="spot-name" href="#m-${esc(spot.id)}">${esc(spot.name)}</a></p>${priceBlock(spot)}${spot.sub ? `<div class="sub">or ${inr(spot.sub)}/month</div>` : ''}</div></aside>` : ''}
+  </div>
+  <div class="wrap"><div class="brands" aria-label="Brands we sell and service"><div>Canon</div><div>Konica Minolta</div><div>Kyocera</div></div></div>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><div><h2>Refurbished or brand new</h2><p>Both are tested, installed and serviced by our team. Every listing says clearly which one it is.</p></div></div>
+    <div class="duo">
+      <article><div class="kicker">Best value</div><h3>Refurbished</h3><p>Office-grade machines brought back to full working order${maxSave ? `, up to ${maxSave}% below the new price` : ''}.</p><ul><li>Fully serviced and print-tested</li><li>Page count shown on every listing</li><li>Our own warranty on every machine</li><li>Refurbishment report with the work done</li></ul><button class="btn" data-go="cond:refurbished">See ${nRef} refurbished machines</button></article>
+      <article><div class="kicker">Latest models</div><h3>Brand new</h3><p>Sealed-box machines from the manufacturer, with full warranty.</p><ul><li>Manufacturer warranty</li><li>Latest models and features</li><li>Installation and training included</li><li>GST invoice for your business</li></ul><button class="btn ghost" data-go="cond:new">See ${nNew} brand-new machines</button></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="home-machines" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><div><h2>Featured machines</h2><p>Struck-out prices are the new price (for refurbished) or MRP (for new).</p></div>
+      <div class="seg" role="group" aria-label="Show">${[['', 'All'], ['refurbished', 'Refurbished'], ['new', 'Brand new']].map(([v, l]) => `<button type="button" data-feat="${v}" aria-pressed="${featCond === v}">${l}</button>`).join('')}</div></div>
+    <div class="grid">${feat.map(card).join('') || '<div class="empty">Nothing featured here yet.</div>'}</div>
+    <p style="text-align:center;margin-top:20px"><a class="btn ghost" href="#machines">View all ${all.length} machines</a></p>
+  </div></section>
+
+  <section class="sec" id="home-subscribe" style="background:#fff"><div class="wrap">
+    <div class="sec-h"><div><h2>Buy it, or subscribe to it</h2><p>Most machines, refurbished or new, are available both ways.</p></div></div>
+    <div class="duo">
+      <article><h3>Buy</h3><p>One price, the machine is yours.</p><ul><li>Installation and training included</li><li>Warranty on every machine</li><li>Optional service contract (AMC)</li></ul><a class="btn" href="#machines">See machines and prices</a></article>
+      <article class="dark"><h3>Subscribe monthly</h3><p>No upfront cost. One fixed monthly fee.</p><ul><li>Machine, service and toner included</li><li>Breakdown? We fix or swap it</li><li>Upgrade as your printing grows</li></ul><a class="btn" style="background:var(--blue);border-color:var(--blue);color:var(--navy)" href="${esc(wa('Hi, I would like a quote for a machine subscription.'))}" target="_blank" rel="noopener">Get a subscription quote</a></article>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;align-items:start">
+    <div><h2 style="font-size:clamp(30px,3.6vw,48px)">Printing solutions for every business need</h2><p style="color:var(--slate);margin-top:14px">From one printer at a clinic front desk to every copier in a school, we supply, install and keep them running.</p></div>
+    <ul class="ind">${IND.map(i => `<li><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="#4B5563"><path d="${i[1]}"/></svg><span>${i[0]}</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>`).join('')}</ul>
+  </div></section>
+
+  <section class="sec" id="home-service" style="background:#fff"><div class="wrap">
+    <div class="sec-h"><div><h2>Why businesses choose Caspian</h2></div></div>
+    <div class="stats"><div class="stat"><b>${esc(st.years)}</b><span>years servicing machines</span></div><div class="stat"><b>${esc(st.clients)}</b><span>business clients</span></div><div class="stat"><b>${esc(st.machines)}</b><span>machines serviced</span></div><div class="stat"><b>${esc(st.hours)}</b><span>service response in ${esc(st.city.split(',')[0])}</span></div></div>
+    <p class="small-note">Sample figures, edit them in Admin → Settings.</p>
+    <div class="why"><div><b>Tested before sale</b>Every unit is serviced and print-tested.</div><div><b>Honest labels</b>Refurbished or new, always stated, with page counts.</div><div><b>Own technicians</b>Repairs by the people who sold it to you.</div><div><b>Genuine supplies</b>Toner, drums and spares in stock.</div><div><b>GST invoices</b>Proper billing for businesses and institutions.</div></div>
+  </div></section>
+
+  <section class="band" id="home-contact"><div class="wrap row">
+    <div><h2>Tell us what you print. We'll suggest the right machine.</h2><p style="margin-top:10px">${esc(st.phone)} · ${esc(st.email)} · ${esc(st.city)}</p></div>
+    <div class="ctas"><a class="btn wa" href="${esc(wa('Hi, I need help choosing a machine.'))}" target="_blank" rel="noopener">${waIcon} WhatsApp</a><a class="btn light" href="#machines">Browse machines</a></div>
+  </div></section>`;
+}
+
+const blankF = () => ({cond:'', colour:new Set(), brand:new Set(), cat:new Set(), sub:false, q:'', sort:'featured'});
+let F = blankF(), fOpen = false;
+function catalogue() {
+  const all = visible();
+  const uniq = k => [...new Set(all.map(m => m[k]).filter(Boolean))].sort();
+  const group = (title, key, vals, lab = v => v) => `<h3>${title}</h3>${vals.map(v => `<label><input type="checkbox" data-f="${key}" value="${esc(v)}" ${F[key].has(String(v)) ? 'checked' : ''}> ${esc(lab(v))}</label>`).join('')}`;
+  let rows = all.filter(m => (!F.cond || m.condition === F.cond) && (!F.colour.size || F.colour.has(m.colour)) && (!F.brand.size || F.brand.has(m.brand)) && (!F.cat.size || F.cat.has(m.category)) && (!F.sub || m.sub > 0) && (!F.q || (m.name + ' ' + m.brand + ' ' + m.category).toLowerCase().includes(F.q.toLowerCase())));
+  if (F.sort === 'low') rows.sort((a, b) => a.price - b.price);
+  if (F.sort === 'high') rows.sort((a, b) => b.price - a.price);
+  if (F.sort === 'speed') rows.sort((a, b) => b.speed - a.speed);
+  if (F.sort === 'featured') rows.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  const nActive = F.colour.size + F.brand.size + F.cat.size + (F.sub ? 1 : 0);
+  const open = innerWidth > 820 || fOpen;
+  return `<div class="wrap cat">
+    <details class="filters" ${open ? 'open' : ''}><summary>Filters${nActive ? ` (${nActive})` : ''}</summary>
+      ${group('Print', 'colour', uniq('colour'), v => v === 'Mono' ? 'Black & white' : v)}${group('Brand', 'brand', uniq('brand'))}${group('Type', 'cat', uniq('category'), v => v === 'Photocopier' ? 'Copier / multifunction' : v)}
+      <h3>Payment</h3><label><input type="checkbox" data-subf ${F.sub ? 'checked' : ''}> Available on subscription</label>
+      <button class="linkbtn" data-clear>Clear filters</button>
+    </details>
+    <section aria-labelledby="ch">
+      <div class="toolbar"><div><h1 id="ch" style="font-size:clamp(30px,3.4vw,40px)">${F.cond === 'new' ? 'Brand-new machines' : F.cond === 'refurbished' ? 'Refurbished machines' : 'All machines'}</h1><span style="color:var(--slate)">${rows.length} of ${all.length} shown</span></div>
+        <div><label class="vh" for="q">Search</label><input id="q" type="search" placeholder="Search models" value="${esc(F.q)}"><label class="vh" for="sort">Sort</label><select id="sort"><option value="featured" ${F.sort === 'featured' ? 'selected' : ''}>Featured</option><option value="low" ${F.sort === 'low' ? 'selected' : ''}>Price: low to high</option><option value="high" ${F.sort === 'high' ? 'selected' : ''}>Price: high to low</option><option value="speed" ${F.sort === 'speed' ? 'selected' : ''}>Fastest first</option></select></div></div>
+      <div class="seg" role="group" aria-label="Condition" style="margin-bottom:14px">${[['', 'All'], ['refurbished', 'Refurbished'], ['new', 'Brand new']].map(([v, l]) => `<button type="button" data-cond="${v}" aria-pressed="${F.cond === v}">${l}</button>`).join('')}</div>
+      <div class="grid">${rows.map(card).join('') || '<div class="empty" style="grid-column:1/-1">No machines match these filters. <button class="linkbtn" data-clear>Clear filters</button></div>'}</div>
+    </section></div>`;
+}
+
+let opt = 'buy';
+function machine(id) {
+  const m = S.machines.find(x => x.id === id && !x.hidden);
+  if (!m) return `<div class="wrap sec"><div class="empty">This machine is no longer listed. <a href="#machines">See all machines</a></div></div>`;
+  if (!m.sub) opt = 'buy';
+  const rows = [['Condition', isNew(m) ? 'Brand new, sealed box' : 'Refurbished (used, serviced and tested)'], ['Brand', m.brand], ['Type', m.category === 'Photocopier' ? 'Copier / multifunction' : m.category], ['Paper size', m.paper], ['Print', m.colour === 'Mono' ? 'Black & white' : m.colour], ['Speed', m.speed ? m.speed + ' pages per minute' : ''], ['Functions', m.functions], ['Page count (meter)', m.meter], ['Warranty', m.warranty], ['Availability', m.stock === 'order' ? 'On order, about 7 days' : 'In stock']].filter(r => r[1]);
+  const msg = waMsg(m).replace(') listed', ', ' + (opt === 'sub' ? 'subscription' : 'buy') + ') listed');
+  document.getElementById('pdpBar').innerHTML = `<button class="btn" data-add="${esc(m.id)}">Add to inquiry</button><a class="btn wa" href="${esc(wa(msg))}" target="_blank" rel="noopener">${waIcon} WhatsApp</a>`;
+  const panel = isNew(m)
+    ? `<div class="report"><h3>What you get</h3><ul><li>Brand-new machine in a sealed box</li><li>${esc(m.warranty || 'Manufacturer warranty')}</li><li>Delivery, installation and training</li><li>GST invoice</li></ul></div>`
+    : `<div class="report"><h3>Refurbishment report</h3><ul>${m.serviced ? `<li><b>Work done:</b> ${esc(m.serviced)}</li>` : ''}${m.meter ? `<li><b>Page count:</b> ${esc(m.meter)}</li>` : ''}<li><b>Tested:</b> copy, print${/scan/i.test(m.functions) ? ', scan' : ''} and duplex test pages</li>${m.warranty ? `<li><b>Warranty:</b> ${esc(m.warranty)} from Caspian</li>` : ''}</ul></div>`;
+  return `<div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#machines">Machines</a> / ${esc(m.name)}</div>
+  <div class="pdp">
+    <div class="gallery"><div class="main">${art(m.category)}</div><div class="thumbs">${isNew(m) ? '<div>Front</div><div>Side</div><div>Control panel</div><div>In the box</div>' : '<div>Front</div><div>Side</div><div>Page count</div><div>Test print</div>'}</div><p class="small-note">${isNew(m) ? 'Product photos.' : 'Photos show the actual unit for sale.'}</p></div>
+    <div class="info">
+      ${condBadge(m)}
+      <h1>${esc(m.name)}</h1>
+      <div class="specs">${specLine(m)}</div>
+      <p style="color:var(--slate)">${esc(m.desc)}</p>
+      <fieldset class="opt"><legend>How would you like it?</legend>
+        <label><input type="radio" name="o" value="buy" ${opt === 'buy' ? 'checked' : ''}><b>Buy</b><span class="big">${m.price ? inr(m.price) : 'Ask'}</span>${pct(m) ? `<small><s>${cmpLabel(m)} ${inr(m.compareAt)}</s> <span style="color:var(--save);font-weight:700">Save ${pct(m)}%</span></small>` : ''}<small>+ GST</small></label>
+        <label><input type="radio" name="o" value="sub" ${opt === 'sub' ? 'checked' : ''} ${m.sub ? '' : 'disabled'}><b>Subscribe</b><span class="big">${m.sub ? inr(m.sub) + '<span style="font-size:14px">/mo</span>' : 'Not offered'}</span><small>${m.sub ? 'Service and toner included · ' + esc(m.term) + '-month minimum' : 'Buy only'}</small></label>
+      </fieldset>
+      <div class="ctas"><button class="btn" data-add="${esc(m.id)}">Add to inquiry list</button><a class="btn wa" href="${esc(wa(msg))}" target="_blank" rel="noopener">${waIcon} WhatsApp about this machine</a></div>
+      ${panel}
+    </div>
+  </div>
+  <h2 style="font-size:28px;margin-bottom:12px">Specifications</h2>
+  <table class="spec"><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+  <div style="height:48px"></div></div>`;
+}
+
+function inquiry() {
+  const items = list.map(l => ({...l, m: S.machines.find(x => x.id === l.id)})).filter(l => l.m);
+  return `<div class="wrap inq">
+    <section class="panel" aria-labelledby="ih"><h1 id="ih" style="font-size:32px;margin-bottom:6px">Your inquiry list</h1><p style="color:var(--slate);margin:0 0 10px">No payment here. We'll call you back with a quote.</p>
+      ${items.length ? items.map((l, i) => `<div class="line"><div class="thumb">${art(l.m.category)}</div><div><b>${esc(l.m.name)}</b><div class="specs">${isNew(l.m) ? 'Brand new' : 'Refurbished'} · ${l.m.price ? inr(l.m.price) : 'Ask for price'}${l.m.sub ? ' · or ' + inr(l.m.sub) + '/mo' : ''}</div>
+        <div class="ctl"><label class="vh" for="o${i}">Option</label><select id="o${i}" data-lo="${i}"><option value="buy" ${l.o === 'buy' ? 'selected' : ''}>Buy</option>${l.m.sub ? `<option value="sub" ${l.o === 'sub' ? 'selected' : ''}>Subscribe</option>` : ''}<option value="unsure" ${l.o === 'unsure' ? 'selected' : ''}>Not sure yet</option></select><label class="vh" for="q${i}">Quantity</label><input id="q${i}" type="number" min="1" max="99" value="${Number(l.q) || 1}" data-lq="${i}" style="width:76px"></div></div>
+        <button class="linkbtn" data-rm="${i}" aria-label="Remove ${esc(l.m.name)}">Remove</button></div>`).join('') : '<div class="empty">Your list is empty. <a href="#machines">Browse machines</a> and tap “Add to inquiry”.</div>'}
+    </section>
+    <section class="panel" aria-labelledby="fh"><h2 id="fh" style="font-size:26px;margin-bottom:14px">Your details</h2>
+      <form id="inqForm" novalidate>
+        <div class="field"><label for="fn">Name</label><input id="fn" name="name" autocomplete="name"><span class="err" id="e-name"></span></div>
+        <div class="field"><label for="fp">Phone (WhatsApp)</label><input id="fp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number"><span class="err" id="e-phone"></span></div>
+        <div class="field"><label for="fb">Business type</label><select id="fb" name="type"><option>School or coaching centre</option><option>Office or CA / legal firm</option><option>Shop or print centre</option><option>Hotel or hospital</option><option>Other</option></select></div>
+        <div class="field"><label for="fc">City</label><input id="fc" name="city" autocomplete="address-level2" value="Indore"></div>
+        <div class="field"><label for="fm">Anything else? (optional)</label><textarea id="fm" name="msg" rows="3" placeholder="e.g. about 3,000 copies a month"></textarea></div>
+        <button class="btn" type="submit" style="width:100%">Send inquiry</button>
+        <p class="small-note">We reply within 2 working hours on WhatsApp or by phone.</p>
+      </form>
+    </section></div>`;
+}
+let lastInq = null;
+function thanks() {
+  const i = lastInq;
+  const txt = i ? `Hi, I just sent an inquiry on your website.\nName: ${i.name}\nCity: ${i.city}\n` + i.items.map(x => `- ${x.name} [ref ${x.id}] × ${x.q} (${x.o === 'sub' ? 'subscribe' : x.o === 'buy' ? 'buy' : 'not sure'})`).join('\n') : 'Hi, I sent an inquiry on your website.';
+  return `<div class="wrap sec" style="max-width:720px;text-align:center"><div class="panel" style="padding:32px"><h1 style="font-size:36px">Thank you${i ? ', ' + esc(i.name.split(' ')[0]) : ''}</h1><p style="color:var(--slate);margin:12px 0 22px">Your inquiry has reached our team. We'll call you within 2 working hours.</p><div class="ctas" style="justify-content:center"><a class="btn wa" href="${esc(wa(txt))}" target="_blank" rel="noopener">${waIcon} Continue on WhatsApp</a><a class="btn ghost" href="#machines">Keep browsing</a></div></div></div>`;
+}
+
+/* admin (hidden: no link; real site: /admin behind Cloudflare Access) */
+let tab = 'machines', editId = null, delArm = null;
+const PW_HASH = 'b6769799f53ffa29e3520cdd62c94ac05667d6724b0f0a42a671931b93031631';
+let authed = false; try { authed = sessionStorage.getItem(KEY + '-auth') === '1'; } catch(e) {}
+const sha = async t => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+const FIELDS = [['name','Model name','text'],['brand','Brand','sel',['Canon','Konica Minolta','Kyocera','Other']],['condition','Condition','sel',['refurbished','new']],['category','Type','sel',['Photocopier','Printer','Toner','Spares']],['colour','Print','sel',['Mono','Colour']],['paper','Paper size','sel',['A3','A4','']],['speed','Speed (ppm)','num'],['functions','Functions','text'],['price','Price (₹, 0 = ask)','num'],['compareAt','Compare price: new price (refurbished) or MRP (new)','num'],['sub','Subscription from (₹/month, 0 = none)','num'],['term','Minimum term (months)','num'],['meter','Page count (refurbished only)','text'],['warranty','Warranty','text'],['stock','Stock','sel',['in','order','sold']],['serviced','Work done (refurbished only)','text','wide'],['desc','Description','area','wide']];
+const optLabel = o => ({in:'In stock', order:'On order', sold:'Sold (hidden)', '':'Not applicable', refurbished:'Refurbished', new:'Brand new', Mono:'Black & white'}[o] ?? o);
+function admin() {
+  if (!authed) return `<div class="wrap admin" style="max-width:460px"><form id="loginForm" class="panel" novalidate><h1 style="font-size:32px;margin-bottom:14px">Admin sign-in</h1><div class="field"><label for="pw">Password</label><input id="pw" name="pw" type="password" autocomplete="current-password"><span class="err" id="e-pw" role="alert"></span></div><button class="btn" type="submit" style="width:100%">Sign in</button><p class="small-note">Mock-up password: caspian2026. On the real site, /admin is locked by Cloudflare Access before this page even loads.</p></form></div>`;
+  const t = (id, label) => `<button role="tab" aria-selected="${tab === id}" data-tab="${id}">${label}</button>`;
+  let body = '';
+  if (tab === 'machines' && editId !== null) {
+    const m = editId === 'new' ? {brand:'Canon', condition:'refurbished', category:'Photocopier', colour:'Mono', paper:'A3', stock:'in', term:12} : S.machines.find(x => x.id === editId) || {};
+    body = `<form id="edForm" class="panel" novalidate><h2 style="font-size:28px;margin-bottom:14px">${editId === 'new' ? 'Add a machine' : 'Edit ' + esc(m.name)}</h2><div class="form-grid">${FIELDS.map(f => {
+      const v = m[f[0]] ?? '';
+      const cls = f[3] === 'wide' || f[2] === 'area' ? 'field wide' : 'field';
+      if (f[2] === 'sel') return `<div class="${cls}"><label for="ed-${f[0]}">${f[1]}</label><select id="ed-${f[0]}" name="${f[0]}">${f[3].map(o => `<option value="${esc(o)}" ${String(v) === o ? 'selected' : ''}>${esc(optLabel(o))}</option>`).join('')}</select></div>`;
+      if (f[2] === 'area') return `<div class="${cls}"><label for="ed-${f[0]}">${f[1]}</label><textarea id="ed-${f[0]}" name="${f[0]}" rows="3">${esc(v)}</textarea></div>`;
+      return `<div class="${cls}"><label for="ed-${f[0]}">${f[1]}</label><input id="ed-${f[0]}" name="${f[0]}" ${f[2] === 'num' ? 'type="number" min="0" inputmode="numeric"' : ''} value="${esc(v)}"></div>`;
+    }).join('')}<div class="field"><label><input type="checkbox" name="featured" ${m.featured ? 'checked' : ''}> Featured on home page</label></div><div class="field"><label><input type="checkbox" name="hidden" ${m.hidden ? 'checked' : ''}> Hidden from site</label></div><div class="field wide"><label>Photos</label><div class="empty" style="padding:18px">Photo upload goes here in the real build (camera or gallery, stored in Cloudflare R2).</div></div></div>
+      <p class="err" id="ed-err" style="color:#B42318"></p>
+      <div class="ctas"><button class="btn" type="submit">Save machine</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div></form>`;
+  } else if (tab === 'machines') {
+    body = `<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center"><span style="color:var(--slate)">${S.machines.length} listings · ${visible().length} live on the site</span><button class="btn" data-new>+ Add machine</button></div>
+    <div class="scroll panel" style="padding:0"><table class="adm"><thead><tr><th>Machine</th><th>Condition</th><th>Print</th><th class="num">Price</th><th class="num">Sub/mo</th><th>Stock</th><th>Featured</th><th>Live</th><th></th></tr></thead><tbody>${S.machines.map(m => `<tr><td><a href="#m-${esc(m.id)}">${esc(m.name)}</a></td><td>${isNew(m) ? 'Brand new' : 'Refurbished'}</td><td>${m.colour === 'Mono' ? 'B&amp;W' : esc(m.colour)}</td><td class="num">${m.price ? inr(m.price) : 'Ask'}</td><td class="num">${m.sub ? inr(m.sub) : '—'}</td><td><label class="vh" for="st-${esc(m.id)}">Stock</label><select id="st-${esc(m.id)}" data-stock="${esc(m.id)}">${['in','order','sold'].map(o => `<option value="${o}" ${m.stock === o ? 'selected' : ''}>${optLabel(o)}</option>`).join('')}</select></td><td><input type="checkbox" aria-label="Featured" data-featx="${esc(m.id)}" ${m.featured ? 'checked' : ''} style="width:20px;height:20px"></td><td><input type="checkbox" aria-label="Live on site" data-live="${esc(m.id)}" ${!m.hidden ? 'checked' : ''} style="width:20px;height:20px"></td><td style="white-space:nowrap"><button class="linkbtn" data-edit="${esc(m.id)}">Edit</button> · <button class="linkbtn" data-del="${esc(m.id)}" style="${delArm === m.id ? 'color:#B42318' : ''}">${delArm === m.id ? 'Tap again to delete' : 'Delete'}</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else if (tab === 'inq') {
+    body = S.inquiries.length ? `<div class="scroll panel" style="padding:0"><table class="adm"><thead><tr><th>When</th><th>Name</th><th>Phone</th><th>Type · City</th><th>Machines</th><th>Status</th><th></th></tr></thead><tbody>${S.inquiries.slice().reverse().map(q => `<tr><td style="white-space:nowrap">${esc(new Date(q.at).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))}</td><td>${esc(q.name)}</td><td style="white-space:nowrap">${esc(q.phone)}</td><td>${esc(q.type)} · ${esc(q.city)}</td><td>${q.items.map(x => esc(x.name) + ' × ' + esc(x.q) + ' (' + (x.o === 'sub' ? 'sub' : esc(x.o)) + ')').join('<br>')}</td><td><label class="vh" for="qs-${esc(q.at)}">Status</label><select id="qs-${esc(q.at)}" data-qs="${esc(q.at)}">${['New','Contacted','Quoted','Won','Lost'].map(s => `<option ${q.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><a class="btn wa sm" href="https://wa.me/91${esc(String(q.phone).replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">Reply</a></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No inquiries yet. Send one from the Inquiry list page to see it arrive here.</div>';
+  } else {
+    const st = S.settings;
+    const sf = [['wa','WhatsApp number (with 91)'],['phone','Phone shown on site'],['email','Email'],['city','City'],['tagline','Tagline'],['years','Stat: years'],['clients','Stat: clients'],['machines','Stat: machines serviced'],['hours','Stat: service response']];
+    body = `<form id="setForm" class="panel"><div class="form-grid">${sf.map(f => `<div class="field"><label for="s-${f[0]}">${f[1]}</label><input id="s-${f[0]}" name="${f[0]}" value="${esc(st[f[0]])}"></div>`).join('')}</div><div class="ctas"><button class="btn" type="submit">Save settings</button><button class="btn ghost" type="button" data-reset>Reset all sample data</button></div></form>`;
+  }
+  return `<div class="wrap admin"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px"><h1 style="font-size:36px">Admin</h1><button class="btn ghost sm" data-logout>Sign out</button></div>
+    <div class="adm-note">Mock-up: changes save in this browser only. On the real site, saves go to the database through the server, and only after login.</div>
+    <div class="tabs" role="tablist">${t('machines', 'Machines')}${t('inq', 'Inquiries (' + S.inquiries.length + ')')}${t('set', 'Settings')}</div>${body}</div>`;
+}
+
+/* chrome, nav, routing */
+function chrome() {
+  const n = list.reduce((a, l) => a + (Number(l.q) || 1), 0);
+  document.querySelectorAll('[data-cnt]').forEach(el => { el.textContent = n; el.hidden = !n && el.closest('.icb,.tabbar'); });
+  document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(a.dataset.wa));
+  document.querySelectorAll('[data-set]').forEach(el => el.textContent = S.settings[el.dataset.set] || '');
+  const fm = document.getElementById('ftMail'); fm.textContent = S.settings.email; fm.href = 'mailto:' + S.settings.email;
+}
+let onHome = false;
+const setNav = cur => {
+  document.querySelectorAll('nav.main a').forEach(a => a.dataset.r === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const tc = cur === 'machines' ? 'machines' : cur === 'inquiry' ? 'inquiry' : ['home', 'sub', 'svc', 'contact'].includes(cur) ? 'home' : '';
+  document.querySelectorAll('.tabbar a[data-t]').forEach(a => a.dataset.t === tc ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+};
+function spy() {
+  if (!onHome) return;
+  let cur = 'home';
+  for (const [id, r] of [['home-machines', 'machines'], ['home-subscribe', 'sub'], ['home-service', 'svc'], ['home-contact', 'contact']]) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 170) cur = r; }
+  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = 'contact';
+  setNav(cur);
+}
+let spyRaf; addEventListener('scroll', () => { cancelAnimationFrame(spyRaf); spyRaf = requestAnimationFrame(spy); }, {passive: true});
+function route() {
+  if (!S) { app.innerHTML = '<div class="wrap sec"><div class="empty">Loading machines…</div></div>'; return; }
+  const h = /\/admin\/?$/.test(location.pathname) ? 'admin' : (location.hash.slice(1) || 'home');
+  let html, cur = 'home';
+  document.getElementById('pdpBar').innerHTML = '';
+  if (h === 'machines') { html = catalogue(); cur = 'machines'; }
+  else if (h.startsWith('m-')) { html = machine(h.slice(2)); cur = 'pdp'; }
+  else if (h === 'inquiry') { html = inquiry(); cur = 'inquiry'; }
+  else if (h === 'thanks') { html = thanks(); cur = 'inquiry'; }
+  else if (h === 'admin') { html = admin(); cur = 'admin'; }
+  else { html = home(); }
+  document.body.classList.toggle('on-pdp', cur === 'pdp');
+  app.innerHTML = html + '<p class="sample">Mock-up with sample machines and placeholder prices.</p>';
+  onHome = cur === 'home';
+  setNav(cur === 'pdp' ? 'machines' : cur);
+  chrome();
+  if (h.startsWith('home-')) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  spy();
+}
+function rerender() { const y = scrollY; route(); scrollTo(0, y); }
+function addToList(id) {
+  const m = S.machines.find(x => x.id === id);
+  const l = list.find(x => x.id === id);
+  if (l) l.q = (Number(l.q) || 1) + 1; else list.push({id, q: 1, o: opt === 'sub' && m && m.sub ? 'sub' : 'buy'});
+  save(); chrome(); toast('Added to your inquiry list');
+}
+const drawer = document.getElementById('drawer');
+function setMenu(on) {
+  drawer.classList.toggle('on', on); drawer.setAttribute('aria-hidden', String(!on));
+  document.querySelector('[data-menu]').setAttribute('aria-expanded', String(on));
+  if (on) drawer.querySelector('[data-menu-close].icb').focus();
+}
+function go(spec) {
+  const [k, v] = spec.split(':');
+  F = blankF();
+  if (k === 'cond') F.cond = v; else F[k].add(v);
+  if (location.hash === '#machines') rerender();
+}
+
+document.addEventListener('click', e => {
+  const na = e.target.closest('a[href^="#home-"]');
+  if (na && location.hash === na.getAttribute('href')) { const el = document.getElementById(na.getAttribute('href').slice(1)); if (el) { e.preventDefault(); el.scrollIntoView(); } }
+  if (e.target.closest('.drawer a')) setMenu(false);
+  const g = e.target.closest('[data-go]');
+  if (g) { go(g.dataset.go); if (g.tagName === 'BUTTON') location.hash = 'machines'; return; }
+  const b = e.target.closest('[data-add],[data-rm],[data-clear],[data-tab],[data-new],[data-edit],[data-del],[data-cancel],[data-reset],[data-logout],[data-menu],[data-menu-close],[data-cond],[data-feat]');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.add) addToList(d.add);
+  else if (d.rm !== undefined) { list.splice(Number(d.rm), 1); save(); rerender(); }
+  else if ('clear' in d) { const c = F.cond; F = blankF(); F.cond = c; rerender(); }
+  else if (d.cond !== undefined) { F.cond = d.cond; rerender(); }
+  else if (d.feat !== undefined) { featCond = d.feat; rerender(); }
+  else if ('menu' in d) setMenu(true);
+  else if ('menuClose' in d) setMenu(false);
+  else if (d.tab) { tab = d.tab; editId = null; rerender(); }
+  else if ('new' in d) { editId = 'new'; route(); scrollTo(0, 0); }
+  else if (d.edit) { editId = d.edit; route(); scrollTo(0, 0); }
+  else if (d.del) { if (delArm === d.del) { S.machines = S.machines.filter(m => m.id !== d.del); delArm = null; save(); toast('Machine deleted'); } else delArm = d.del; rerender(); }
+  else if ('cancel' in d) { editId = null; rerender(); }
+  else if ('logout' in d) { authed = false; try { sessionStorage.removeItem(KEY + '-auth'); } catch(e) {} rerender(); }
+  else if ('reset' in d) { list = []; try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '-list'); } catch(e) {} S = null; boot().then(() => toast('Sample data restored')); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('on')) { setMenu(false); document.querySelector('[data-menu]').focus(); } });
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('filters')) fOpen = e.target.open; }, true);
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f) { const s = F[t.dataset.f]; t.checked ? s.add(t.value) : s.delete(t.value); rerender(); }
+  else if ('subf' in t.dataset) { F.sub = t.checked; rerender(); }
+  else if (t.id === 'sort') { F.sort = t.value; rerender(); }
+  else if (t.name === 'o') { opt = t.value; rerender(); }
+  else if (t.dataset.lo !== undefined) { list[Number(t.dataset.lo)].o = t.value; save(); }
+  else if (t.dataset.lq !== undefined) { list[Number(t.dataset.lq)].q = Math.max(1, Math.min(99, Number(t.value) || 1)); save(); chrome(); }
+  else if (t.dataset.stock) { S.machines.find(x => x.id === t.dataset.stock).stock = t.value; save(); toast('Stock updated'); }
+  else if (t.dataset.featx) { S.machines.find(x => x.id === t.dataset.featx).featured = t.checked; save(); toast(t.checked ? 'Now featured on the home page' : 'Removed from featured'); }
+  else if (t.dataset.live) { S.machines.find(x => x.id === t.dataset.live).hidden = !t.checked; save(); toast(t.checked ? 'Live on the site' : 'Hidden from the site'); }
+  else if (t.dataset.qs) { S.inquiries.find(x => String(x.at) === t.dataset.qs).status = t.value; save(); toast('Status: ' + t.value); }
+});
+let qTimer;
+document.addEventListener('input', e => { if (e.target.id === 'q') { clearTimeout(qTimer); const v = e.target.value; qTimer = setTimeout(() => { F.q = v; route(); const el = document.getElementById('q'); el.focus(); el.setSelectionRange(v.length, v.length); }, 250); } });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  if (f.id === 'inqForm') {
+    let ok = true;
+    const set = (k, msg) => { document.getElementById('e-' + k).textContent = msg; if (msg) ok = false; };
+    const digits = d.phone.replace(/\D/g, '');
+    set('name', d.name.trim() ? '' : 'Please enter your name.');
+    set('phone', digits.length >= 10 && digits.length <= 12 ? '' : 'Please enter a 10-digit mobile number.');
+    if (!ok) { f.querySelector('.err:not(:empty)').previousElementSibling.focus(); return; }
+    const items = list.map(l => ({...l, name: (S.machines.find(m => m.id === l.id) || {}).name})).filter(x => x.name);
+    lastInq = {at: Date.now(), name: d.name.trim(), phone: d.phone.trim(), type: d.type, city: d.city.trim(), msg: d.msg.trim(), items, status: 'New'};
+    S.inquiries.push(lastInq); list = []; save(); location.hash = 'thanks';
+  } else if (f.id === 'loginForm') {
+    sha(d.pw || '').then(x => { if (x === PW_HASH) { authed = true; try { sessionStorage.setItem(KEY + '-auth', '1'); } catch(e) {} route(); } else document.getElementById('e-pw').textContent = 'Wrong password.'; }).catch(() => { document.getElementById('e-pw').textContent = 'Sign-in needs a secure (https) page.'; });
+  } else if (f.id === 'edForm') {
+    const m = {};
+    FIELDS.forEach(([k, , type]) => { m[k] = type === 'num' ? Math.max(0, Number(d[k]) || 0) : String(d[k] ?? '').trim(); });
+    m.featured = !!d.featured; m.hidden = !!d.hidden;
+    if (m.condition === 'new') { m.meter = ''; m.serviced = ''; }
+    const err = document.getElementById('ed-err');
+    if (!m.name) { err.textContent = 'Model name is required.'; return; }
+    if (m.compareAt && m.price && m.compareAt <= m.price) { err.textContent = 'The compare price must be higher than your price, or 0 to hide it.'; return; }
+    if (editId === 'new') { let id = slug(m.name), n = 2; while (S.machines.some(x => x.id === id)) id = slug(m.name) + '-' + n++; S.machines.unshift({id, ...m}); toast('Machine added'); }
+    else { const i = S.machines.findIndex(x => x.id === editId); S.machines[i] = {...S.machines[i], ...m}; toast('Machine saved'); }
+    editId = null; save(); rerender();
+  } else if (f.id === 'setForm') { Object.assign(S.settings, d); save(); chrome(); toast('Settings saved'); }
+});
+addEventListener('hashchange', () => { route(); if (!location.hash.startsWith('#home-')) scrollTo(0, 0); });
+async function boot() {
+  route();
+  try { S = await api.load(); }
+  catch(e) { app.innerHTML = '<div class="wrap sec"><div class="empty">Could not load the machine list. Please refresh, or message us on WhatsApp.</div></div>'; return; }
+  route();
+}
+boot();
+}
+</script>
+</body>
+</html>
