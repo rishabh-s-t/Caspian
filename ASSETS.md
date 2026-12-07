@@ -18,14 +18,25 @@ Run `npm run assets` to see which files are still missing.
 
 Also `public/favicon.ico` (browser tab icon, made from the logomark).
 
+## Hero carousel — `public/assets/hero/`
+| File | What | Format |
+|---|---|---|
+| `bg.jpg` | Wave background behind every slide (in place) | 1672 × 941 |
+| `ir6575.png` | Canon iR-ADV 6575 cut-out, transparent (in place) | ~900 px tall |
+| `ir5075.png` | Canon iR 5075 cut-out, transparent (in place) | ~900 px tall |
+| `rent.png` | Group of 3–4 copiers for the Rent a Machine slide, transparent | ~1400 × 1000 |
+| `toner.png` | Toner cartridges and drum units, transparent | ~1200 × 900 |
+| `service.png` | Technician servicing a copier, transparent or soft-edged | ~1200 × 1000 |
+
+Slide text and buttons are edited in `public/data/catalogue.json` → `slides`.
+
 ## Home page — `public/assets/home/`
 | File | What | Shape |
 |---|---|---|
-| `hero.jpg` | Main photo: a copier in a real office or school | 4:3 |
 | `refurbished.jpg` | Machine being serviced in the workshop | 16:9 |
 | `new.jpg` | New machine in or next to its box | 16:9 |
 | `buy.jpg` | Handover or installation at a client | 16:9 |
-| `subscribe.jpg` | Machine in daily use at a school / hotel front office | 16:9 |
+| `rent.jpg` | Machine in daily use at a school / hotel front office (Rent tile) | 16:9 |
 
 ## About / trust — `public/assets/about/`
 | File | What | Shape |
@@ -36,7 +47,7 @@ Also `public/favicon.ico` (browser tab icon, made from the logomark).
 | `shopfront.jpg` | Shop front with signboard | 4:3 |
 
 ## Category tiles — `public/assets/categories/` (Shop by category page)
-`copiers.jpg` · `printers.jpg` · `refurbished.jpg` · `brand-new.jpg` · `black-white.jpg` · `colour.jpg` · `toner-spares.jpg` · `subscriptions.jpg` · `repair-amc.jpg` (16:10)
+`bw-copiers.jpg` · `colour-copiers.jpg` · `printers.jpg` · `toner-spares.jpg` · `rent.jpg` · `repair-amc.jpg` (16:10)
 
 ## Brand logos — `public/assets/brands/`
 `canon.svg` · `konica-minolta.svg` · `kyocera.svg` (single colour, from each brand's official media page)
@@ -44,6 +55,7 @@ Also `public/favicon.ico` (browser tab icon, made from the logomark).
 ## Icons — `public/assets/icons/`
 | File | Where it shows |
 |---|---|
+| `cat-bw-copiers.svg`, `cat-colour-copiers.svg`, `cat-printers.svg`, `cat-toner-spares.svg`, `cat-rent.svg`, `cat-repair-amc.svg` | Category icons: sidebar, menu, phone menu, categories page |
 | `menu.svg` | Phone menu button |
 | `search.svg` | Search button in the header |
 | `chevron-down.svg` | Arrow next to Shop By Category |

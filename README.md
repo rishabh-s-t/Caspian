@@ -1,6 +1,6 @@
 # Caspian Print Solutions website
 
-Static site for caspian.in: refurbished and brand-new copiers, buy or subscribe, inquiries via WhatsApp.
+Static site for caspian.in: refurbished and brand-new copiers, buy or rent, inquiries via WhatsApp.
 
 ```
 public/                 everything that gets published

@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test('home loads machines from the data file', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#home-machines .card').first()).toBeVisible();
-  await expect(page.locator('#hh')).toBeVisible();
+  await expect(page.locator('#car .sl.on')).toBeVisible();
 });
 
 test('condition filter separates refurbished and new', async ({ page }) => {
@@ -58,7 +58,7 @@ test('navbar has the agreed items in order', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop navbar');
   await page.goto('/');
   const labels = await page.locator('nav.main > a, nav.main .dd > a').allInnerTexts();
-  expect(labels.map(t => t.trim())).toEqual(['Home', 'About Us', 'Shop By Category', 'Subscription', 'Bulk Order', 'FAQ', 'Contact Us']);
+  expect(labels.map(t => t.trim())).toEqual(['Home', 'About Us', 'Shop By Category', 'Rent', 'Bulk Order', 'FAQ', 'Contact Us']);
   await expect(page.getByPlaceholder('Search for products')).toBeVisible();
   await expect(page.locator('.inq-tag')).toBeVisible();
 });
@@ -87,7 +87,7 @@ test('header search suggests machines and opens results', async ({ page }) => {
 });
 
 test('new pages load', async ({ page }) => {
-  for (const [h, text] of [['about', 'Our story'], ['categories', 'Shop by category'], ['subscription', 'Get a copier for one fixed monthly fee'], ['bulk', 'Request a bulk quote'], ['faq', 'Frequently asked questions'], ['contact', 'Talk to us']]) {
+  for (const [h, text] of [['about', 'Our story'], ['categories', 'Shop by category'], ['rent', 'Rent a copier for one fixed monthly fee'], ['service', 'Repairs and maintenance for your copiers'], ['bulk', 'Request a bulk quote'], ['faq', 'Frequently asked questions'], ['contact', 'Talk to us']]) {
     await page.goto('/#' + h);
     await expect(page.locator('main').getByText(text).first()).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -114,4 +114,38 @@ test('browser tab icon is a real icon file', async ({ request }) => {
   const r = await request.get('/favicon.ico');
   expect(r.ok()).toBe(true);
   expect(r.headers()['content-type']).not.toContain('text/html');
+});
+
+test('hero carousel moves between slides', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#car .sl.on');
+  const first = await page.locator('#car .sl.on h1, #car .sl.on h2').innerText();
+  await page.locator('[data-cardot="2"]').click();
+  const third = await page.locator('#car .sl.on h1, #car .sl.on h2').innerText();
+  expect(third).not.toBe(first);
+  expect(third).toContain('Rent');
+});
+
+test('categories are the same everywhere', async ({ page }) => {
+  const names = ['Black & White Copiers', 'Colour Copiers', 'Printers', 'Toner & Spares', 'Rent a Machine', 'Repair & AMC'];
+  await page.goto('/');
+  await page.waitForSelector('.rail a.c');
+  expect((await page.locator('.rail a.c').allInnerTexts()).map(t => t.trim())).toEqual(names);
+  expect((await page.locator('#ddIn a').allTextContents()).map(t => t.trim()).slice(0, 6)).toEqual(names);
+  await page.goto('/#categories');
+  expect((await page.locator('.tile b').allInnerTexts()).map(t => t.trim())).toEqual(names);
+  await expect(page.locator('.rail .explore .btn, main .btn', { hasText: 'Explore' }).first()).toBeVisible();
+});
+
+test('no page says subscribe any more', async ({ page }) => {
+  for (const h of ['', '#rent', '#machines', '#m-canon-iradv-6075', '#faq', '#bulk']) {
+    await page.goto('/' + h);
+    await page.waitForSelector('main .wrap');
+    expect(await page.locator('body').innerText()).not.toMatch(/subscri/i);
+  }
+});
+
+test('old subscription link goes to rent', async ({ page }) => {
+  await page.goto('/#subscription');
+  await expect(page).toHaveURL(/#rent$/);
 });
