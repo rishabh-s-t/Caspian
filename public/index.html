@@ -149,8 +149,9 @@ main{min-height:60vh}
 .rail a.c .ci.s{color:var(--navy)}
 .rail a.c:hover{background:var(--sky)}
 .rail .sep{border-top:1px solid var(--line);margin:6px 4px}
-.rail .explore{padding-top:8px}
-.rail .explore .btn{width:100%}
+.rail .explore{padding-top:0}
+.rail .explore a.all{display:flex;align-items:center;padding:12px;border-radius:8px;color:var(--blue-ink);text-decoration:none;font:700 15px var(--acc)}
+.rail .explore a.all:hover,.rail .explore a.all:focus-visible{background:var(--sky)}
 .ci{color:var(--blue-ink)}
 .ci.s{color:var(--navy)}
 /* spotlight offer */
@@ -347,6 +348,7 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .rail a.c .ci svg{width:22px;height:22px}
   .rail .sep{display:none}
   .rail .explore{margin:0;padding:0;flex:none}
+  .rail .explore a.all{white-space:nowrap;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
   .car .sl{padding:32px 60px 56px}
   .why{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -583,7 +585,7 @@ function home() {
       ${CATS.filter(c => !c.service).map(railLink).join('')}
       <div class="sep"></div>
       ${CATS.filter(c => c.service).map(railLink).join('')}
-      <div class="explore"><a class="btn" href="#machines" data-go="all">Explore range</a></div>
+      <div class="sep"></div><div class="explore"><a class="all" href="#machines" data-go="all">Explore full range →</a></div>
     </nav>
     ${carousel()}
     ${spotlight()}
