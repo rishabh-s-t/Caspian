@@ -527,7 +527,8 @@
    "href": "#rent",
    "cta": "Shop Now",
    "image": "assets/hero/rent.png",
-   "alt": "Copiers available on rent"
+   "alt": "Copiers available on rent",
+   "shadow": "wide"
   },
   {
    "id": "toner",
