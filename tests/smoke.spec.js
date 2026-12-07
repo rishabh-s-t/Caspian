@@ -130,7 +130,7 @@ test('categories are the same everywhere', async ({ page }) => {
   const names = ['Black & White Copiers', 'Colour Copiers', 'Printers', 'Toner & Spares', 'Rent a Machine', 'Repair & AMC'];
   await page.goto('/');
   await page.waitForSelector('.rail a.c');
-  expect((await page.locator('.rail a.c').allInnerTexts()).map(t => t.trim())).toEqual(names);
+  expect((await page.locator('.rail a.c b').allInnerTexts()).map(t => t.trim())).toEqual(names);
   expect((await page.locator('#ddIn a').allTextContents()).map(t => t.trim()).slice(0, 6)).toEqual(names);
   await page.goto('/#categories');
   expect((await page.locator('.tile b').allInnerTexts()).map(t => t.trim())).toEqual(names);

@@ -502,59 +502,50 @@
  "slides": [
   {
    "id": "ir6575",
-   "kicker": "Refurbished · 75 pages per minute",
    "title": "Canon imageRUNNER ADVANCE 6575",
-   "text": "The fast, dependable black & white copier for schools, coaching centres and print shops. Serviced, tested and installed by us.",
+   "text": "Fast black & white copier for schools and print shops.",
    "machine": "canon-iradv-6575",
    "href": "#m-canon-iradv-6575",
-   "cta": "Explore",
+   "cta": "Shop Now",
    "image": "assets/hero/ir6575.png",
    "alt": "Canon imageRUNNER ADVANCE copier"
   },
   {
    "id": "ir5075",
-   "kicker": "Refurbished · Heavy duty",
    "title": "Canon imageRUNNER 5075",
-   "text": "Built for photocopy shops that run thousands of copies a day. Simple to use and cheap to run.",
+   "text": "Heavy-duty copier for busy photocopy shops.",
    "machine": "canon-ir-5075",
    "href": "#m-canon-ir-5075",
-   "cta": "Explore",
+   "cta": "Shop Now",
    "image": "assets/hero/ir5075.png",
    "alt": "Canon imageRUNNER copier"
   },
   {
    "id": "rent",
-   "kicker": "Rent a machine",
-   "title": "Rent a copier for one fixed monthly fee",
-   "text": "No big upfront cost. Servicing and toner are included in the rent, and we fix or swap the machine if it breaks down.",
-   "priceFrom": "rent",
+   "title": "Rent a copier, all-inclusive",
+   "text": "One monthly rent. Servicing and toner included.",
    "href": "#rent",
-   "cta": "Explore rentals",
+   "cta": "Shop Now",
    "image": "assets/hero/rent.png",
-   "alt": "Copiers available on rent",
-   "wa": "Hi, I would like to rent a machine. Please share a quote."
+   "alt": "Copiers available on rent"
   },
   {
    "id": "toner",
-   "kicker": "Toner & spares",
-   "title": "Toner, drums and spares in stock",
-   "text": "Supplies for Canon, Konica Minolta, Kyocera, Ricoh and HP machines. Send us your machine model on WhatsApp.",
+   "title": "Toner, drums and spares",
+   "text": "In stock for Canon, Konica Minolta, Kyocera, Ricoh and HP.",
    "go": "c:toner-spares",
-   "cta": "Explore supplies",
+   "cta": "Shop Now",
    "image": "assets/hero/toner.png",
-   "alt": "Toner cartridges and drum units",
-   "wa": "Hi, I need toner. My machine model is: "
+   "alt": "Toner cartridges and drum units"
   },
   {
    "id": "service",
-   "kicker": "Repair & AMC",
-   "title": "Repairs and maintenance for every office copier",
-   "text": "Our own technicians fix and service your machines, with yearly maintenance contracts for one copier or a whole office.",
+   "title": "Repair & AMC",
+   "text": "Our own technicians keep your copiers running.",
    "href": "#service",
-   "cta": "Explore service",
+   "cta": "Shop Now",
    "image": "assets/hero/service.png",
-   "alt": "Technician servicing a copier",
-   "wa": "Hi, I need a repair / AMC for my copier."
+   "alt": "Technician servicing a copier"
   }
  ]
 }
