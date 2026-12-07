@@ -149,3 +149,12 @@ test('old subscription link goes to rent', async ({ page }) => {
   await page.goto('/#subscription');
   await expect(page).toHaveURL(/#rent$/);
 });
+
+test('spotlight offer shows on the home page', async ({ page }) => {
+  await page.goto('/');
+  const spot = page.locator('.spot');
+  await expect(spot).toBeVisible();
+  await expect(spot.locator('.spot-name')).toContainText('imageRUNNER');
+  await spot.locator('[data-add]').click();
+  await expect(page.locator('.inq-tag .count, .icb .count').first()).toHaveText('1');
+});

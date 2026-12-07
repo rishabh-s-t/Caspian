@@ -139,27 +139,38 @@ main{min-height:60vh}
 .sec-h h2{font-size:clamp(30px,3.6vw,44px)}
 .sec-h p{margin:6px 0 0;color:var(--slate)}
 /* hero */
-.hero{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;padding-top:20px;padding-bottom:28px}
+.hero{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;gap:16px;padding-top:20px;padding-bottom:28px}
 .rail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px}
 .rail a.c{flex:1 1 0;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:56px}
 .rail a.c .t{display:flex;flex-direction:column;gap:2px;line-height:1.2}
 .rail a.c b{font:700 15px var(--acc)}
 .rail a.c small{font-size:13px;color:var(--slate)}
-.rail a.c .ci{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;flex:none}
-.rail a.c .ci.s{background:#E6EAF0}
+.rail a.c .ci{width:34px;display:grid;place-items:center;flex:none;color:var(--blue-ink)}
+.rail a.c .ci.s{color:var(--navy)}
 .rail a.c:hover{background:var(--sky)}
-.rail a.c:hover .ci{background:#fff}
 .rail .sep{border-top:1px solid var(--line);margin:6px 4px}
 .rail .explore{padding-top:8px}
 .rail .explore .btn{width:100%}
 .ci{color:var(--blue-ink)}
 .ci.s{color:var(--navy)}
+/* spotlight offer */
+.spot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.spot .kicker{margin:0}
+.sp-art{position:relative;flex:1;min-height:200px;border-radius:10px;background:linear-gradient(180deg,#fff 0%,var(--sky) 100%);display:grid;overflow:hidden;text-decoration:none}
+.sp-art .ph{position:relative;z-index:1;padding:14px 14px 18px}
+.sp-art .ph>img{object-fit:contain;object-position:center bottom;padding:14px 18px 18px}
+.sp-art .ph svg{width:80%;height:auto}
+.sp-art::after{content:'';position:absolute;left:50%;bottom:10px;width:58%;height:20px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(11,37,69,.38),rgba(11,37,69,.14) 55%,rgba(11,37,69,0));border-radius:50%;pointer-events:none}
+.sp-art .sale{position:absolute;top:10px;left:10px;z-index:2;background:var(--save);color:#fff;font:700 12px var(--acc);padding:4px 9px;border-radius:999px}
+.spot-name{font:700 16px/1.25 var(--acc);color:var(--ink);text-decoration:none;display:block;margin:6px 0 2px}
+.spot .acts{display:grid;gap:8px;margin-top:4px}
+.spot .info2 .badge{align-self:flex-start;justify-self:start}
 /* hero carousel */
 .car{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.jpg) center bottom/cover no-repeat;display:grid}
 .car .slides{display:grid}
-.car .sl{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 72px 58px;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s}
+.car .sl{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 64px 58px;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s}
 .car .sl.on{visibility:visible;opacity:1;transition:opacity .45s ease}
-.car h1,.car h2{font-size:clamp(30px,3.1vw,44px);color:var(--navy);max-width:680px}
+.car h1,.car h2{font-size:clamp(28px,2.6vw,40px);color:var(--navy);max-width:680px}
 .car p{color:var(--slate);margin:10px auto 20px;font-size:17px;max-width:520px}
 .car .art{position:relative;width:100%;max-width:560px;height:300px;margin-top:22px;display:grid}
 .car .art::after{content:'';position:absolute;left:50%;bottom:-6px;width:62%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(11,37,69,.42),rgba(11,37,69,.18) 55%,rgba(11,37,69,0));border-radius:50%;z-index:0;pointer-events:none}
@@ -324,10 +335,15 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
 /* ---------- tablet ---------- */
 @media(max-width:1000px){
   .hero{grid-template-columns:minmax(0,1fr)}
+  .spot{order:3;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;align-items:center}
+  .spot .kicker{grid-column:1/-1}
+  .sp-art{min-height:180px;height:100%}
+  .spot .info2{display:flex;flex-direction:column;justify-content:center;min-width:0}
   .hero .rail{order:2;flex-direction:row;overflow-x:auto;gap:6px;padding:6px;scrollbar-width:none}
   .rail a.c{flex:none;min-height:0;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px}
   .rail a.c small{display:none}
-  .rail a.c .ci{width:30px;height:30px;border-radius:50%}
+  .rail a.c .ci{width:26px}
+  .rail a.c .ci svg{width:22px;height:22px}
   .rail .sep{display:none}
   .rail .explore{margin:0;padding:0;flex:none}
   .car .sl{padding:32px 60px 56px}
@@ -569,6 +585,7 @@ function home() {
       <div class="explore"><a class="btn" href="#machines" data-go="all">Explore range</a></div>
     </nav>
     ${carousel()}
+    ${spotlight()}
   </div>
   <div class="wrap"><div class="brands" aria-label="Brands we sell and service">${[['canon', 'Canon'], ['konica-minolta', 'Konica Minolta'], ['kyocera', 'Kyocera'], ['ricoh', 'Ricoh'], ['hp', 'HP']].map(([f, n]) => `<div>${ph(`assets/brands/${f}.svg`, `<span>${n}</span>`, n)}</div>`).join('')}</div></div>
 
@@ -612,6 +629,19 @@ function home() {
     <div><h2>Tell us what you print. We'll suggest the right machine.</h2><p style="margin-top:10px">${esc(st.phone)} · ${esc(st.email)} · ${esc(st.city)}</p></div>
     <div class="ctas"><a class="btn wa" href="${esc(wa('Hi, I need help choosing a machine.'))}" target="_blank" rel="noopener">${waIcon} WhatsApp</a><a class="btn light" href="#machines">Browse machines</a></div>
   </div></section>`;
+}
+
+function spotlight() {
+  const sp = S.spotlight || {};
+  const m = S.machines.find(x => x.id === sp.machine && !x.hidden && x.stock !== 'sold') || visible().find(x => x.featured);
+  if (!m) return '';
+  const p = pct(m);
+  return `<aside class="spot" aria-label="Spotlight offer">
+    <div class="kicker">${esc(sp.label || 'Spotlight offer')}</div>
+    <a class="sp-art" href="#m-${esc(m.id)}" tabindex="-1" aria-hidden="true">${p ? `<span class="sale">Save ${p}%</span>` : ''}${ph(sp.image || photo(m, 1), art(m.category), m.name)}</a>
+    <div class="info2">${condBadge(m)}<a class="spot-name" href="#m-${esc(m.id)}">${esc(m.name)}</a><div class="specs">${specLine(m)}</div>${priceBlock(m)}${m.sub ? `<div class="sub">or rent from ${inr(m.sub)}/month</div>` : ''}
+      <div class="acts"><button class="btn sm" data-add="${esc(m.id)}">Add to inquiry</button><a class="btn ghost sm" href="#m-${esc(m.id)}">View details</a></div></div>
+  </aside>`;
 }
 
 /* ---------- hero carousel: slides come from catalogue.json ("slides") ---------- */
@@ -754,7 +784,7 @@ const CATS = [
 ];
 const catOf = m => (CATS.find(c => c.test && c.test(m)) || {}).slug;
 const catIcon = (c, sz = 22) => icon('cat-' + c.slug, `<svg width="${sz}" height="${sz}" viewBox="0 0 22 22" aria-hidden="true"><rect x="7" y="7" width="8" height="8" rx="2" fill="currentColor"/></svg>`);
-const railLink = c => `<a class="c" href="${c.href || '#machines'}" ${c.href ? '' : `data-go="c:${c.slug}"`}><span class="ci${c.service ? ' s' : ''}">${catIcon(c, 26)}</span><span class="t"><b>${esc(c.name)}</b><small>${esc(c.tag)}</small></span></a>`;
+const railLink = c => `<a class="c" href="${c.href || '#machines'}" ${c.href ? '' : `data-go="c:${c.slug}"`}><span class="ci${c.service ? ' s' : ''}">${catIcon(c, 30)}</span><span class="t"><b>${esc(c.name)}</b><small>${esc(c.tag)}</small></span></a>`;
 const catLink = (c, cls = 'c') => c.href ? `<a class="${cls}" href="${c.href}"><span class="ci${c.service ? ' s' : ''}">${catIcon(c)}</span>${esc(c.name)}</a>` : `<a class="${cls}" href="#machines" data-go="c:${c.slug}"><span class="ci">${catIcon(c)}</span>${esc(c.name)}</a>`;
 function renderCatMenus() {
   const prod = CATS.filter(c => !c.service), serv = CATS.filter(c => c.service);

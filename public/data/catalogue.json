@@ -547,5 +547,10 @@
    "image": "assets/hero/service.png",
    "alt": "Technician servicing a copier"
   }
- ]
+ ],
+ "spotlight": {
+  "machine": "canon-ir-5075",
+  "image": "assets/hero/ir5075.png",
+  "label": "Spotlight offer"
+ }
 }
