@@ -72,10 +72,17 @@ nav.main a[aria-current=page]{background:var(--sky);color:var(--navy)}
 .sugg a:hover,.sugg a.on{background:var(--sky)}
 .sugg small{color:var(--slate);white-space:nowrap;font-size:13px}
 .sugg .none{padding:10px;color:var(--slate);font-size:15px}
-.inq-tag{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:1.5px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font:700 15px var(--acc);white-space:nowrap;flex:none}
-.inq-tag[aria-current=page]{background:var(--navy);color:#fff}
-.fab-wa{position:fixed;right:20px;bottom:20px;z-index:2147483000;display:grid;place-items:center;width:60px;height:60px;padding:0;border-radius:50%;background:var(--wa);color:#fff;text-decoration:none;font:700 15px var(--acc);box-shadow:0 10px 26px rgba(18,140,74,.38)}
+.inq-tag{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:var(--navy);text-decoration:none;flex:none}
+.inq-tag:hover{background:var(--mist)}
+.inq-tag[aria-current=page]{background:var(--sky)}
+.inq-tag .count{position:absolute;top:1px;right:0;min-width:20px;height:20px;font-size:11px;padding:0 5px;background:var(--navy);color:#fff;border:2px solid #fff;box-sizing:content-box}
+.fab-wa{position:fixed;right:20px;top:50%;margin-top:-30px;z-index:2147483000;display:grid;place-items:center;width:60px;height:60px;padding:0;border-radius:50%;background:var(--wa);color:#fff;text-decoration:none;font:700 15px var(--acc);box-shadow:0 10px 26px rgba(18,140,74,.38)}
 .fab-wa:hover{filter:brightness(1.06)}
+.fab-wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:waRing 2.6s ease-out infinite}
+.fab-wa .ic{animation:waNudge 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes waRing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.6);opacity:0}}
+@keyframes waNudge{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(-14deg)}90%{transform:rotate(12deg)}93%{transform:rotate(-8deg)}96%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.fab-wa::before,.fab-wa .ic{animation:none}}
 /* pages */
 .page-hero{padding-top:40px;padding-bottom:8px}
 .page-hero h1{font-size:clamp(38px,4.6vw,58px)}
@@ -237,7 +244,26 @@ main{min-height:60vh}
 .ind li:last-child{border-bottom:0}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stat em{font:700 11px var(--acc);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);background:var(--sky);border-radius:999px;padding:5px 10px}
+.trust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.trust>div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px}
+.trust .ic{color:var(--blue-ink);flex:none;display:grid}
+.trust b{display:block;font:700 17px var(--acc);color:var(--ink);margin-bottom:4px;line-height:1.25}
+.trust span{color:var(--slate);font-size:14px;line-height:1.45;display:block}
+.tm-nav{display:flex;gap:8px}
+.tm-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.tm-btn:hover{background:var(--sky)}
+.tm-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
+.tm-track::-webkit-scrollbar{display:none}
+.tm{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tm .stars{color:#F5A623;font-size:18px;letter-spacing:2px}
+.tm blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink);flex:1}
+.tm figcaption{display:flex;gap:12px;align-items:center}
+.tm .av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px var(--acc);flex:none}
+.tm figcaption b{display:block;font:700 15px var(--acc);color:var(--ink)}
+.tm figcaption small{color:var(--slate);font-size:13.5px}
+.tm-sample{margin:0;font-size:12px;color:#B45309}
 .stat b{display:block;font:700 40px var(--head);font-stretch:75%;color:var(--navy)}
 .stat span{color:var(--slate);font-size:15px}
 .small-note{font-size:14px;color:var(--slate);margin-top:10px}
@@ -247,6 +273,9 @@ main{min-height:60vh}
 .band{background:var(--navy);color:#cfe6f7;padding:56px 0}
 .band h2{color:#fff;font-size:clamp(30px,3.6vw,44px)}
 .band .row{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.band .ctas .btn{height:52px;min-height:52px;padding:0 26px;font-size:16px;border-width:1.5px}
+.band .ctas .btn.light:hover{background:var(--sky);border-color:var(--sky)}
 footer{background:#071A33;color:#9fb6cc;padding:40px 0 24px;font-size:15px}
 footer .cols{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:24px}
 footer h4{color:#fff;margin:0 0 10px;font:700 15px var(--acc)}
@@ -351,6 +380,8 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .rail .explore a.all{white-space:nowrap;padding:8px 14px;border:1px solid var(--line);border-radius:999px}
   .car .sl{padding:32px 60px 56px}
   .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tm{flex-basis:calc((100% - 20px)/2)}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* ---------- phone ---------- */
@@ -360,8 +391,7 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .wrap{padding:0 14px}
   .notice{font-size:12px;padding:6px 10px}
   .logo img{height:30px}
-  .fab-wa{right:14px;bottom:calc(74px + env(safe-area-inset-bottom));width:56px;height:56px}
-  body.on-pdp .fab-wa{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .fab-wa{right:14px;width:54px;height:54px;margin-top:-27px}
   .two{grid-template-columns:minmax(0,1fr)}
   .page-hero{padding-top:24px;padding-bottom:4px}
   .lead{font-size:17px}
@@ -400,6 +430,10 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .stat{padding:16px}
   .stat b{font-size:32px}
   .why{grid-template-columns:minmax(0,1fr)}
+  .trust{grid-template-columns:minmax(0,1fr)}
+  .trust>div{padding:16px}
+  .tm{flex-basis:88%}
+  .stat em{font-size:10px}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .band{padding:40px 0}
   footer{padding-bottom:20px}
@@ -448,8 +482,8 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
       <button type="submit" aria-label="Search"><span class="ic" data-icon="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span></button>
       <div class="sugg" id="sugg" hidden></div>
     </form>
-    <a class="inq-tag" href="#inquiry" data-r="inquiry"><span class="ic" data-icon="inquiry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>Inquiry list <span class="count" data-cnt>0</span></a>
-    <a class="icb icon-only" href="#inquiry" aria-label="Inquiry list"><span class="ic" data-icon="inquiry"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="count" data-cnt>0</span></a>
+    <a class="inq-tag" href="#inquiry" data-r="inquiry" aria-label="Inquiry list" title="Inquiry list"><span class="ic" data-icon="cart"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.2L21.5 7H6"/></svg></span><span class="count" data-cnt>0</span></a>
+    <a class="icb icon-only" href="#inquiry" aria-label="Inquiry list"><span class="ic" data-icon="cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.2L21.5 7H6"/></svg></span><span class="count" data-cnt>0</span></a>
   </div>
 </header>
 
@@ -482,7 +516,7 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   <a href="#home" data-t="home"><span class="ic" data-icon="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></span>Home</a>
   <a href="#categories" data-t="categories"><span class="ic" data-icon="categories"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span>Categories</a>
   <a href="#machines" data-t="machines"><span class="ic" data-icon="machines"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></span>Machines</a>
-  <a href="#inquiry" data-t="inquiry"><span class="ic" data-icon="inquiry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="count" data-cnt>0</span>Inquiry</a>
+  <a href="#inquiry" data-t="inquiry"><span class="ic" data-icon="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.2L21.5 7H6"/></svg></span><span class="count" data-cnt>0</span>Inquiry</a>
 </nav>
 <div class="pdp-bar" id="pdpBar"></div>
 <a class="fab-wa" data-wa="Hi, I would like to inquire about your machines." href="#" target="_blank" rel="noopener" aria-label="Inquire on WhatsApp"><span class="ic" data-icon="whatsapp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span></a>
@@ -500,10 +534,10 @@ const api = {
   async load() {
     let local = null;
     try { local = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
-    if (local && local.machines) return local;
     const r = await fetch('data/catalogue.json', {cache: 'no-store'});
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
+    if (!r.ok) { if (local && local.machines) return local; throw new Error('HTTP ' + r.status); }
+    const base = await r.json();
+    return local && local.machines ? {...base, ...local} : base;
   }
 };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(KEY + '-list', JSON.stringify(list)); } catch(e) {} };
@@ -615,18 +649,13 @@ function home() {
     </div>
   </div></section>
 
-  <section class="sec"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;align-items:start">
-    <div><h2 style="font-size:clamp(30px,3.6vw,48px)">Printing solutions for every business need</h2><p style="color:var(--slate);margin-top:14px">From one printer at a clinic front desk to every copier in a school, we supply, install and keep them running.</p></div>
-    <ul class="ind">${IND.map(i => `<li>${icon(i[0], `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="#4B5563"><path d="${i[2]}"/></svg>`)}<span>${i[1]}</span>${icon('arrow-right', '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>')}</li>`).join('')}</ul>
+  <section class="sec" id="home-why" style="background:#fff"><div class="wrap">
+    ${trust()}
+    <div class="sec-h" style="margin-top:48px"><div><h2>Why choose us?</h2></div></div>
+    ${stats(st)}
   </div></section>
 
-  <section class="sec" id="home-service" style="background:#fff"><div class="wrap">
-    <div class="sec-h"><div><h2>Why businesses choose Caspian</h2></div></div>
-    <div class="stats"><div class="stat"><b>${esc(st.years)}</b><span>years servicing machines</span></div><div class="stat"><b>${esc(st.clients)}</b><span>business clients</span></div><div class="stat"><b>${esc(st.machines)}</b><span>machines serviced</span></div><div class="stat"><b>${esc(st.hours)}</b><span>service response in ${esc(st.city.split(',')[0])}</span></div></div>
-    <p class="small-note">Sample figures, edit them in Admin → Settings.</p>
-    <div class="photos">${[['team', 'Our team'], ['workshop', 'Our workshop'], ['stock', 'Toner and spares in stock'], ['shopfront', 'Visit our shop']].map(([f, c]) => `<figure><div class="frame">${slot(`assets/about/${f}.jpg`, c)}</div><figcaption>${c}</figcaption></figure>`).join('')}</div>
-    <div class="why"><div><b>Tested before sale</b>Every unit is serviced and print-tested.</div><div><b>Honest labels</b>Refurbished or new, always stated, with page counts.</div><div><b>Own technicians</b>Repairs by the people who sold it to you.</div><div><b>Genuine supplies</b>Toner, drums and spares in stock.</div><div><b>GST invoices</b>Proper billing for businesses and institutions.</div></div>
-  </div></section>
+  ${testimonials()}
 
   <section class="band" id="home-contact"><div class="wrap row">
     <div><h2>Tell us what you print. We'll suggest the right machine.</h2><p style="margin-top:10px">${esc(st.phone)} · ${esc(st.email)} · ${esc(st.city)}</p></div>
@@ -649,6 +678,50 @@ function spotlight() {
 
 /* ---------- hero carousel: slides come from catalogue.json ("slides") ---------- */
 let carIdx = 0, carTimer = null, carPaused = false;
+const TRUST = [["why-delivery", "Fast Delivery", "Delivered and installed at your office, ready to print.", "M1 5h13v10h-1.2a3 3 0 0 0-5.6 0H1V5Zm14 3h4l3.5 4.2V15h-1.3a3 3 0 0 0-5.6 0H15V8Zm2 1.8V12h3.4l-1.8-2.2H17ZM6 14.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"], ["why-tested", "Quality-Tested Products", "Every machine is serviced and print-tested before it leaves us.", "M12 1.5 14.6 3l3-.2 1.2 2.7 2.7 1.2-.2 3L22.5 12 21.3 14.6l.2 3-2.7 1.2-1.2 2.7-3-.2L12 22.5 9.4 21l-3 .2-1.2-2.7-2.7-1.2.2-3L1.5 12 2.7 9.4l-.2-3 2.7-1.2L6.4 2.6l3 .2L12 1.5Zm4.3 7.2-1.4-1.4-4.4 4.4-2.1-2.1L7 11l3.5 3.5 5.8-5.8Z"], ["why-complete", "Complete Print Solution", "Copiers, printers, toner, rentals and repairs in one place.", "M6 2h12v5h2a2 2 0 0 1 2 2v8h-4v5H6v-5H2V9a2 2 0 0 1 2-2h2V2Zm2 2v3h8V4H8Zm0 11v5h8v-5H8Zm9-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"], ["why-save", "Save Up to 70%", "Refurbished machines at a fraction of the new price.", "M3.5 3h8l9.3 9.3a1.7 1.7 0 0 1 0 2.4l-6.1 6.1a1.7 1.7 0 0 1-2.4 0L3 11.5V5a2 2 0 0 1 .5-2Zm4 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"], ["why-support", "Expert Sales & Service Support", "Our own technicians help you choose, then keep it running.", "M12 2a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-8H5a7 7 0 0 1 14 0h-3v8h3v.5a1.5 1.5 0 0 1-1.5 1.5H13v2h4.5a3.5 3.5 0 0 0 3.5-3.5V11a9 9 0 0 0-9-9Z"]];
+const trust = () => `<div class="trust">${TRUST.map(t => `<div>${icon(t[0], `<svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${t[3]}"/></svg>`)}<div><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div></div>`).join('')}</div>`;
+const stats = st => `<div class="stats">${[['Our experience', st.years, 'years keeping Indore\'s offices printing'], ['Our network', st.clients, 'business clients who keep coming back'], ['Track record', st.machines, 'machines serviced, repaired and kept printing'], ['Always accessible', st.hours, 'sales & service support']].map(([k, v, t]) => `<div class="stat"><em>${esc(k)}</em><b data-count="${esc(v)}">${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
+function countUp(root = document) {
+  const els = [...root.querySelectorAll('[data-count]:not([data-counted])')];
+  if (!els.length) return;
+  const run = el => {
+    el.dataset.counted = '1';
+    const m = /^([\d,]+)(.*)$/.exec(el.dataset.count);
+    if (!m || reduceMotion || m[2].startsWith('/')) return;
+    const end = Number(m[1].replace(/,/g, '')), t0 = performance.now(), d = 1400;
+    const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(end * e).toLocaleString('en-IN') + m[2]; if (p < 1) requestAnimationFrame(step); else el.textContent = el.dataset.count; };
+    requestAnimationFrame(step);
+  };
+  if (!('IntersectionObserver' in window)) return els.forEach(run);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), {threshold: .5});
+  els.forEach(el => io.observe(el));
+}
+function testimonials() {
+  const list = (S.testimonials || []).filter(t => t.quote);
+  if (!list.length) return '';
+  return `<section class="sec" id="home-reviews"><div class="wrap">
+    <div class="sec-h"><div><h2>What our customers say</h2></div>
+      <div class="tm-nav"><button type="button" class="tm-btn" data-tm="-1" aria-label="Previous reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="tm-btn" data-tm="1" aria-label="Next reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="tm-track" id="tmTrack" tabindex="0" aria-label="Customer reviews">${list.map(t => `<figure class="tm">
+      <div class="stars" aria-label="${Number(t.rating) || 5} out of 5">${'★'.repeat(Number(t.rating) || 5)}</div>
+      <blockquote>“${esc(t.quote)}”</blockquote>
+      <figcaption><span class="av">${esc((t.name || '?').trim()[0])}</span><span><b>${esc(t.name)}</b><small>${esc([t.business, t.city].filter(Boolean).join(', '))}</small></span></figcaption>
+      ${t.sample ? '<p class="tm-sample">Sample review, replace with a real one</p>' : ''}
+    </figure>`).join('')}</div>
+  </div></section>`;
+}
+let tmTimer;
+function tmStart() {
+  clearInterval(tmTimer);
+  const tr = document.getElementById('tmTrack'); if (!tr) return;
+  const go = dir => { const w = tr.querySelector('.tm').offsetWidth + 20; const atEnd = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; tr.scrollTo({left: dir > 0 && atEnd ? 0 : tr.scrollLeft + dir * w, behavior: reduceMotion ? 'auto' : 'smooth'}); };
+  document.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { go(Number(b.dataset.tm)); clearInterval(tmTimer); });
+  if (reduceMotion) return;
+  let hold = false;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(e => tr.addEventListener(e, () => hold = true, {passive: true}));
+  ['mouseleave', 'focusout'].forEach(e => tr.addEventListener(e, () => hold = false));
+  tmTimer = setInterval(() => { if (!hold && !document.hidden && document.body.contains(tr)) go(1); }, 5000);
+}
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function slidePrice(sl) {
   if (sl.machine) { const m = S.machines.find(x => x.id === sl.machine && !x.hidden); if (m) return `<div class="pr">${m.price ? inr(m.price) : 'Ask for price'}${m.sub ? ` <small>or rent from ${inr(m.sub)}/month</small>` : ''}</div>`; }
@@ -809,9 +882,9 @@ const PAGES = {
     return pageHero('About us', 'Two decades of keeping Indore printing', `${esc(st.tagline)} for schools, offices, shops and hotels across Madhya Pradesh.`) + `<div class="wrap sec" style="padding-top:24px">
       <div class="two"><div><h2 style="font-size:34px;margin-bottom:12px">Our story</h2><p>Caspian Print Solutions was started by Mukesh Tomar, who has spent over ${esc(st.years)} years repairing and servicing office copiers. What began as a service workshop grew into selling machines: first refurbished ones we had rebuilt ourselves, and now brand-new machines too.</p><p>Every machine we sell is installed and looked after by our own technicians, so the people who sold it to you are the ones who fix it.</p><p class="note">Sample text, replace with your father's own story.</p></div>
       <div class="frame" style="aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--sky)">${slot('assets/about/team.jpg', 'Our team')}</div></div>
-      <div class="stats" style="margin-top:32px"><div class="stat"><b>${esc(st.years)}</b><span>years servicing machines</span></div><div class="stat"><b>${esc(st.clients)}</b><span>business clients</span></div><div class="stat"><b>${esc(st.machines)}</b><span>machines serviced</span></div><div class="stat"><b>${esc(st.hours)}</b><span>service response</span></div></div>
+      <div style="margin-top:32px">${stats(st)}</div>
       <div class="photos">${[['workshop', 'Our workshop'], ['stock', 'Toner and spares in stock'], ['shopfront', 'Visit our shop'], ['team', 'Our team']].map(([f, c]) => `<figure><div class="frame">${slot(`assets/about/${f}.jpg`, c)}</div><figcaption>${c}</figcaption></figure>`).join('')}</div>
-      <div class="why"><div><b>Tested before sale</b>Every unit is serviced and print-tested.</div><div><b>Honest labels</b>Refurbished or new, always stated, with page counts.</div><div><b>Own technicians</b>Repairs by the people who sold it to you.</div><div><b>Genuine supplies</b>Toner, drums and spares in stock.</div><div><b>GST invoices</b>Proper billing for businesses and institutions.</div></div>
+      <div style="margin-top:24px">${trust()}</div>
     </div>`;
   },
   rent() {
@@ -939,7 +1012,7 @@ function admin() {
     body = S.inquiries.length ? `<div class="scroll panel" style="padding:0"><table class="adm"><thead><tr><th>When</th><th>Name</th><th>Phone</th><th>Type · City</th><th>Machines</th><th>Status</th><th></th></tr></thead><tbody>${S.inquiries.slice().reverse().map(q => `<tr><td style="white-space:nowrap">${esc(new Date(q.at).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))}</td><td>${esc(q.name)}</td><td style="white-space:nowrap">${esc(q.phone)}</td><td>${esc(q.type)} · ${esc(q.city)}</td><td>${q.kind ? `<b>${esc(q.kind)}:</b> ` : ''}${q.items.map(x => esc(x.name) + ' × ' + esc(x.q) + ' (' + (x.o === 'sub' ? 'rent' : esc(x.o)) + ')').join('<br>')}${q.kind ? esc(q.msg) : ''}</td><td><label class="vh" for="qs-${esc(q.at)}">Status</label><select id="qs-${esc(q.at)}" data-qs="${esc(q.at)}">${['New','Contacted','Quoted','Won','Lost'].map(s => `<option ${q.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td><a class="btn wa sm" href="https://wa.me/91${esc(String(q.phone).replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">Reply</a></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No inquiries yet. Send one from the Inquiry list page to see it arrive here.</div>';
   } else {
     const st = S.settings;
-    const sf = [['wa','WhatsApp number (with 91)'],['phone','Phone shown on site'],['email','Email'],['city','City'],['address','Shop address'],['open','Opening hours'],['tagline','Tagline'],['years','Stat: years'],['clients','Stat: clients'],['machines','Stat: machines serviced'],['hours','Stat: service response']];
+    const sf = [['wa','WhatsApp number (with 91)'],['phone','Phone shown on site'],['email','Email'],['city','City'],['address','Shop address'],['open','Opening hours'],['tagline','Tagline'],['years','Stat: years'],['clients','Stat: clients'],['machines','Stat: machines serviced'],['hours','Stat: support hours']];
     body = `<form id="setForm" class="panel"><div class="form-grid">${sf.map(f => `<div class="field"><label for="s-${f[0]}">${f[1]}</label><input id="s-${f[0]}" name="${f[0]}" value="${esc(st[f[0]])}"></div>`).join('')}</div><div class="ctas"><button class="btn" type="submit">Save settings</button><button class="btn ghost" type="button" data-reset>Reset all sample data</button></div></form>`;
   }
   return `<div class="wrap admin"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px"><h1 style="font-size:36px">Admin</h1><button class="btn ghost sm" data-logout>Sign out</button></div>
@@ -975,12 +1048,14 @@ function route() {
   else if (PAGES[h]) { html = PAGES[h](); cur = ['rent', 'service'].includes(h) ? (h === 'rent' ? 'rent' : 'categories') : h; }
   else { html = home(); }
   document.body.classList.toggle('on-pdp', cur === 'pdp');
-  app.innerHTML = html + '<p class="sample">Mock-up with sample machines and placeholder prices.</p>';
+  app.innerHTML = html;
   setNav(cur);
   const sg = document.getElementById('sugg'); if (sg) { sg.hidden = true; document.getElementById('hq').setAttribute('aria-expanded', 'false'); }
   chrome();
   applyIcons();
   carStart();
+  countUp();
+  tmStart();
   if (h.startsWith('home-')) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
 }
 function rerender() { const y = scrollY; route(); scrollTo(0, y); }

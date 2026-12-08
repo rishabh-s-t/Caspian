@@ -158,3 +158,14 @@ test('spotlight offer shows on the home page', async ({ page }) => {
   await spot.locator('[data-add]').click();
   await expect(page.locator('.inq-tag .count, .icb .count').first()).toHaveText('1');
 });
+
+test('home shows trust cards, why-choose-us stats and reviews, no mock-up note', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#home-why .trust > div')).toHaveCount(5);
+  await expect(page.locator('#home-why h2')).toHaveText('Why choose us?');
+  await expect(page.locator('#home-why .stat')).toHaveCount(4);
+  await expect(page.locator('#home-reviews .tm').first()).toBeVisible();
+  await expect(page.getByText('Printing solutions for every business need')).toHaveCount(0);
+  await expect(page.getByText('Mock-up with sample machines')).toHaveCount(0);
+  await expect(page.locator('#home-why .photos')).toHaveCount(0);
+});

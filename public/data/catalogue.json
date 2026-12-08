@@ -7,8 +7,8 @@
   "tagline": "Machines, service and supplies",
   "years": "20+",
   "clients": "300+",
-  "machines": "1,500+",
-  "hours": "24 h",
+  "machines": "10,000+",
+  "hours": "24/7",
   "address": "Shop address, Indore, Madhya Pradesh",
   "open": "Mon–Sat, 10 am – 7 pm"
  },
@@ -553,5 +553,47 @@
   "machine": "canon-ir-5075",
   "image": "assets/hero/ir5075.png",
   "label": "Spotlight offer"
- }
+ },
+ "testimonials": [
+  {
+   "quote": "We rent two copiers for our coaching centre. Toner and servicing are included, and when one jammed before exams a technician came the same day.",
+   "name": "Customer name",
+   "business": "Coaching centre",
+   "city": "Indore",
+   "rating": 5,
+   "sample": true
+  },
+  {
+   "quote": "Bought a refurbished Canon for our CA office. It was clearly labelled with the page count and has run without trouble since.",
+   "name": "Customer name",
+   "business": "CA firm",
+   "city": "Indore",
+   "rating": 5,
+   "sample": true
+  },
+  {
+   "quote": "They supplied and installed machines across our school's offices and handle all the repairs under one AMC.",
+   "name": "Customer name",
+   "business": "School",
+   "city": "Indore",
+   "rating": 5,
+   "sample": true
+  },
+  {
+   "quote": "Genuine toner in stock whenever we need it, and fair prices for our print shop.",
+   "name": "Customer name",
+   "business": "Print shop",
+   "city": "Indore",
+   "rating": 5,
+   "sample": true
+  },
+  {
+   "quote": "Helpful advice on which colour machine suited our volume, without pushing the costliest one.",
+   "name": "Customer name",
+   "business": "Hotel",
+   "city": "Indore",
+   "rating": 5,
+   "sample": true
+  }
+ ]
 }
