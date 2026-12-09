@@ -141,7 +141,9 @@ nav.main a[aria-current=page]{background:var(--sky);color:var(--navy)}
 /* bottom tab bar (phone) */
 .tabbar{display:none}
 main{min-height:60vh}
-.sec{padding-top:56px;padding-bottom:56px}
+.sec{padding-top:64px;padding-bottom:64px}
+#home-machines{padding-top:48px}
+#home-machines .more{margin-top:28px}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 .sec-h h2{font-size:clamp(30px,3.6vw,44px)}
 .sec-h p{margin:6px 0 0;color:var(--slate)}
@@ -247,24 +249,24 @@ main{min-height:60vh}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .stat em{font:700 11px var(--acc);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);background:var(--sky);border-radius:999px;padding:5px 10px}
-.trust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.trust>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:#fff;padding:28px 18px}
+.trust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.trust>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 18px}
 .trust .ic{width:56px;height:56px;border-radius:50%;background:var(--sky);color:var(--blue-ink);display:grid;place-items:center;flex:none}
 .trust b{display:block;font:700 16px var(--acc);color:var(--ink);margin-bottom:4px;line-height:1.3}
 .trust span{color:var(--slate);font-size:14px;line-height:1.5;display:block}
 /* rent block */
 .rentx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.rent-hero{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(120% 90% at 85% 10%,#1c4f86 0%,#0d2a4d 45%,#0a1f3a 100%);color:#d6e8f7;padding:34px 34px 0;display:flex;flex-direction:column}
-.rent-hero .kick{display:inline-block;font:700 12px var(--acc);letter-spacing:.08em;text-transform:uppercase;color:#7cc4f0}
-.rent-hero h3{color:#fff;font:700 clamp(30px,3vw,42px)/1.08 var(--head);font-stretch:75%;margin:8px 0 10px}
-.rh-from{margin:0 0 14px;font-size:16px}.rh-from b{color:#fff;font-size:20px}
+.rent-hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.jpg) center bottom/cover no-repeat;color:var(--slate);padding:34px 34px 0;display:flex;flex-direction:column}
+.rent-hero .kick{display:inline-block;font:700 12px var(--acc);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink)}
+.rent-hero h3{color:var(--navy);font:700 clamp(30px,3vw,42px)/1.08 var(--head);font-stretch:75%;margin:8px 0 10px}
+.rh-from{margin:0 0 14px;font-size:16px}.rh-from b{color:var(--navy);font-size:20px}
 .rent-hero ul{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
-.rent-hero li{display:flex;gap:8px;align-items:center;font-size:15px}.rent-hero li svg{color:#5fd08a;flex:none}
+.rent-hero li{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)}.rent-hero li svg{color:var(--save);flex:none}
 .rh-acts{display:flex;gap:10px;flex-wrap:wrap}
 .rh-art{position:relative;margin-top:auto;padding-top:18px;display:grid;place-items:end center}
 .rh-art .ph{display:block;width:min(100%,520px);aspect-ratio:16/10}
 .rh-art .ph img{width:100%;height:100%;object-fit:contain;object-position:bottom}
-.rh-art::after{content:"";position:absolute;left:8%;right:8%;bottom:2px;height:40px;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));z-index:0}
+.rh-art::after{content:"";position:absolute;left:8%;right:8%;bottom:2px;height:40px;background:radial-gradient(closest-side,rgba(11,37,69,.4),rgba(11,37,69,.14) 60%,rgba(11,37,69,0));z-index:0}
 .rh-art .ph{position:relative;z-index:1}
 .rent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch}
 .rc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
@@ -285,7 +287,7 @@ main{min-height:60vh}
 .tm-btn:hover{background:var(--sky)}
 .tm-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
 .tm-track::-webkit-scrollbar{display:none}
-.tm{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tm{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;margin:0;background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .tm .stars{color:#F5A623;font-size:18px;letter-spacing:2px}
 .tm blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink);flex:1}
 .tm figcaption{display:flex;gap:12px;align-items:center}
@@ -431,7 +433,8 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .tabbar a[aria-current=page] svg{stroke:var(--blue-ink)}
   
   .tabbar .count{position:absolute;top:4px;left:calc(50% + 4px);min-width:18px;height:18px;font-size:11px}
-  .sec{padding-top:36px;padding-bottom:36px}
+  .sec{padding-top:40px;padding-bottom:40px}
+  #home-machines{padding-top:32px}
   .sec-h{margin-bottom:16px}
   .hero{padding-top:12px;padding-bottom:20px;gap:12px}
   .car .sl{padding:22px 16px 52px}
@@ -460,7 +463,7 @@ table.adm select{min-height:38px;border:1px solid var(--line);border-radius:8px;
   .stat{padding:16px}
   .stat b{font-size:32px}
   .why{grid-template-columns:minmax(0,1fr)}
-  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .trust>div{padding:20px 12px}
   .trust>div:last-child{grid-column:1/-1}
   .rent-hero{padding:24px 20px 0}
@@ -659,16 +662,16 @@ function home() {
   </div>
   <div class="wrap"><div class="brands" aria-label="Brands we sell and service">${[['canon', 'Canon'], ['konica-minolta', 'Konica Minolta'], ['kyocera', 'Kyocera'], ['ricoh', 'Ricoh'], ['hp', 'HP']].map(([f, n]) => `<div>${ph(`assets/brands/${f}.svg`, `<span>${n}</span>`, n)}</div>`).join('')}</div></div>
 
-  <section class="sec" id="home-machines" style="padding-top:0"><div class="wrap">
+  <section class="sec" id="home-machines"><div class="wrap">
     <div class="sec-h"><div class="h-row"><h2>Featured machines</h2><a class="btn ghost sm" href="#machines" data-go="all">Explore the range</a></div>
       <div class="seg" role="group" aria-label="Show">${[['', 'All'], ['refurbished', 'Refurbished'], ['new', 'Brand new']].map(([v, l]) => `<button type="button" data-feat="${v}" aria-pressed="${featCond === v}">${l}</button>`).join('')}</div></div>
     <div class="grid">${feat.map(m => card(m, true)).join('') || '<div class="empty">Nothing featured here yet.</div>'}</div>
-    <p style="text-align:center;margin-top:20px"><a class="btn ghost" href="#machines">View all ${all.length} machines</a></p>
+    <p class="more" style="text-align:center"><a class="btn ghost" href="#machines">View all ${all.length} machines</a></p>
   </div></section>
 
   ${rentBlock()}
 
-  <section class="sec" id="home-why" style="background:#fff"><div class="wrap">
+  <section class="sec" id="home-why"><div class="wrap">
     ${trust()}
     <div class="sec-h" style="margin-top:48px"><div><h2>Why choose us?</h2></div></div>
     ${stats(st)}
@@ -720,14 +723,14 @@ function rentBlock() {
   const from = ms.length ? ms[0].sub : 0;
   const tick = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   return `<section class="sec" id="home-rent" style="background:#fff"><div class="wrap">
-    <div class="sec-h"><div><h2>Rent a copier, skip the big bill</h2><p>Pay a fixed monthly rent instead of buying. We look after everything else.</p></div><a class="btn ghost" href="#rent">How renting works</a></div>
+    <div class="sec-h"><div><div class="h-row"><h2>Rent a copier, skip the big bill</h2><a class="btn ghost sm" href="#rent">Explore the range</a></div><p>Pay a fixed monthly rent instead of buying. We look after everything else.</p></div></div>
     <div class="rentx">
       <div class="rent-hero">
         <div class="rh-copy"><span class="kick">Rent a machine</span>
           <h3>One monthly rent.<br>Everything included.</h3>
           ${from ? `<p class="rh-from">Machines from <b>${inr(from)}</b>/month</p>` : ''}
           <ul>${['No upfront cost', 'Servicing and toner included', 'Breakdown? We fix or swap it', 'Upgrade as your printing grows'].map(t => `<li>${tick}${t}</li>`).join('')}</ul>
-          <div class="rh-acts"><a class="btn wa" href="${esc(wa('Hi, I would like to rent a machine. Please share a quote.'))}" target="_blank" rel="noopener">${waIcon} Get a rental quote</a><a class="btn light" href="#rent">See rental plans</a></div></div>
+          <div class="rh-acts"><a class="btn wa" href="${esc(wa('Hi, I would like to rent a machine. Please share a quote.'))}" target="_blank" rel="noopener">${waIcon} Get a rental quote</a><a class="btn ghost" href="#rent">See rental plans</a></div></div>
         <div class="rh-art">${ph('assets/hero/rent.png', '', 'Copiers available to rent')}</div>
       </div>
       <div class="rent-list">${ms.map(m => `<a class="rc" href="#m-${esc(m.id)}"><div class="rc-pic">${ph(photo(m, 1), art(m.category), m.name)}</div><div class="rc-t"><b>${esc(m.name)}</b><small>${isNew(m) ? 'Brand new' : 'Refurbished'} · ${specLine(m)}</small><span class="rc-p">from <strong>${inr(m.sub)}</strong>/month</span></div></a>`).join('')}
@@ -739,7 +742,7 @@ function rentBlock() {
 function testimonials() {
   const list = (S.testimonials || []).filter(t => t.quote);
   if (!list.length) return '';
-  return `<section class="sec" id="home-reviews"><div class="wrap">
+  return `<section class="sec" id="home-reviews" style="background:#fff"><div class="wrap">
     <div class="sec-h"><div><h2>What our customers say</h2></div>
       <div class="tm-nav"><button type="button" class="tm-btn" data-tm="-1" aria-label="Previous reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="tm-btn" data-tm="1" aria-label="Next reviews"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="tm-track" id="tmTrack" tabindex="0" aria-label="Customer reviews">${list.map(t => `<figure class="tm">
