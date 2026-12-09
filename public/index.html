@@ -13,7 +13,11 @@
 <meta property="og:title" content="Caspian Print Solutions">
 <meta property="og:description" content="Refurbished and brand-new copiers in Indore. Buy or rent.">
 <meta property="og:image" content="https://caspian.rishabhtomar2014.workers.dev/assets/brand/og.jpg">
+<link rel="preload" href="data/catalogue.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/hero/bg.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/hero/ir6575.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wdth,wght@75,600;75,700;75,800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE   trustworthy local business: calm, clear, honest about refurbished vs new
@@ -127,7 +131,7 @@ nav.main a[aria-current=page]{background:var(--sky);color:var(--navy)}
 .ph{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%}
 .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
 .ph.has>img{opacity:1}
-.ph.has>:not(img){visibility:hidden}
+.ph.has>:not(img),.ph:not(.err)>:not(img){visibility:hidden}
 .ph-label{font:700 13px var(--acc);color:var(--slate);text-align:center;padding:8px;line-height:1.3}
 .ph-label small{display:block;font-weight:400;font-family:monospace;font-size:11px;margin-top:4px;word-break:break-all}
 .ic{display:inline-grid;place-items:center;line-height:0}
@@ -177,7 +181,7 @@ main{min-height:60vh}
 .spot .acts{display:grid;gap:8px;margin-top:4px}
 .spot .info2 .badge{align-self:flex-start;justify-self:start}
 /* hero carousel */
-.car{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.jpg) center bottom/cover no-repeat;display:grid}
+.car{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.webp) center bottom/cover no-repeat;display:grid}
 .car .slides{display:grid}
 .car .sl{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 64px 58px;visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s}
 .car .sl.on{visibility:visible;opacity:1;transition:opacity .45s ease}
@@ -186,9 +190,9 @@ main{min-height:60vh}
 .car .art{position:relative;width:100%;max-width:560px;height:300px;margin-top:22px;display:grid}
 .car .art::after{content:'';position:absolute;left:50%;bottom:-6px;width:62%;height:30px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(11,37,69,.42),rgba(11,37,69,.18) 55%,rgba(11,37,69,0));border-radius:50%;z-index:0;pointer-events:none}
 .car .art.wide::after{width:96%;height:64px;bottom:-10px;background:radial-gradient(closest-side,rgba(11,37,69,.5),rgba(11,37,69,.2) 55%,rgba(11,37,69,0))}
-.car .art:has(.ph:not(.has))::after{display:none}
+.car .art:has(.ph.err)::after{display:none}
 .car .art .ph{position:relative;z-index:1;border-radius:12px}
-.car .art .ph:not(.has){background:rgba(231,243,252,.7);border:1px dashed #9AC3E8}
+.car .art .ph.err{background:rgba(231,243,252,.7);border:1px dashed #9AC3E8}
 .car .art .ph>img{object-fit:contain;object-position:center bottom}
 .car .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;cursor:pointer;z-index:2}
 .car .nav.prev{left:14px}.car .nav.next{right:14px}
@@ -256,7 +260,7 @@ main{min-height:60vh}
 .trust span{color:var(--slate);font-size:14px;line-height:1.5;display:block}
 /* rent block */
 .rentx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.rent-hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.jpg) center bottom/cover no-repeat;color:var(--slate);padding:34px 34px 0;display:flex;flex-direction:column}
+.rent-hero{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#EAF3FC url(assets/hero/bg.webp) center bottom/cover no-repeat;color:var(--slate);padding:34px 34px 0;display:flex;flex-direction:column}
 .rent-hero .kick{display:inline-block;font:700 12px var(--acc);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink)}
 .rent-hero h3{color:var(--navy);font:700 clamp(30px,3vw,42px)/1.08 var(--head);font-stretch:75%;margin:8px 0 10px}
 .rh-from{margin:0 0 14px;font-size:16px}.rh-from b{color:var(--navy);font-size:20px}
@@ -572,7 +576,7 @@ const api = {
   async load() {
     let local = null;
     try { local = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
-    const r = await fetch('data/catalogue.json', {cache: 'no-store'});
+    const r = await fetch('data/catalogue.json');
     if (!r.ok) { if (local && local.machines) return local; throw new Error('HTTP ' + r.status); }
     const base = await r.json();
     return local && local.machines ? {...base, ...local} : base;
@@ -599,7 +603,11 @@ function art(cat) {
   return `<svg viewBox="0 0 220 165" aria-hidden="true"><rect x="48" y="44" width="124" height="96" rx="8" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="42" y="30" width="136" height="18" rx="5" fill="#fff" stroke="#9AA9BB" stroke-width="2"/><rect x="132" y="52" width="30" height="14" rx="3" fill="#0B2545"/><circle cx="154" cy="59" r="3" fill="#1EAEFF"/><rect x="58" y="88" width="104" height="18" rx="3" fill="#E7F3FC" stroke="#9AA9BB"/><rect x="58" y="112" width="104" height="18" rx="3" fill="#E7F3FC" stroke="#9AA9BB"/><rect x="48" y="140" width="124" height="10" rx="3" fill="#C9D5E2"/><rect x="178" y="70" width="18" height="6" rx="2" fill="#fff" stroke="#9AA9BB"/></svg>`;
 }
 const waIcon = '<span class="ic" data-icon="whatsapp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span>';
-const ph = (src, fallback, alt = '') => `<span class="ph">${fallback}<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>`;
+/* photos: load the small .webp copy first (npm run images makes it), fall back to the original;
+   the placeholder only shows if neither file exists */
+const webpOf = src => /^assets\/.+\.(png|jpe?g)$/i.test(src) ? src.replace(/\.(png|jpe?g)$/i, '.webp') : '';
+window.phErr = img => { const o = img.dataset.orig; if (o) { delete img.dataset.orig; img.src = o; } else { img.parentNode.classList.add('err'); img.remove(); } };
+const ph = (src, fallback, alt = '', pri = '') => { const w = webpOf(src); return `<span class="ph">${fallback}<img src="${esc(w || src)}"${w ? ` data-orig="${esc(src)}"` : ''} alt="${esc(alt)}" ${pri === 'high' ? 'loading="eager" fetchpriority="high"' : pri === 'eager' ? 'loading="eager"' : 'loading="lazy"'} decoding="async" onload="this.parentNode.classList.add('has')" onerror="phErr(this)"></span>`; };
 const slot = (src, label) => ph(src, `<span class="ph-label">${label}<small>${esc(src)}</small></span>`);
 const photo = (m, n) => (m.photos && m.photos[n - 1]) || `assets/machines/${m.id}/${n}.jpg`;
 const icon = (name, svg) => `<span class="ic" data-icon="${name}">${svg}</span>`;
@@ -692,7 +700,7 @@ function spotlight() {
   const p = pct(m);
   return `<aside class="spot" aria-label="Spotlight offer">
     <div class="kicker">${esc(sp.label || 'Spotlight offer')}</div>
-    <a class="sp-art" href="#m-${esc(m.id)}" tabindex="-1" aria-hidden="true">${p ? `<span class="sale">Save ${p}%</span>` : ''}${ph(sp.image || photo(m, 1), art(m.category), m.name)}</a>
+    <a class="sp-art" href="#m-${esc(m.id)}" tabindex="-1" aria-hidden="true">${p ? `<span class="sale">Save ${p}%</span>` : ''}${ph(sp.image || photo(m, 1), art(m.category), m.name, 'eager')}</a>
     <div class="info2">${condBadge(m)}<a class="spot-name" href="#m-${esc(m.id)}">${esc(m.name)}</a><div class="specs">${specLine(m)}</div>${priceBlock(m)}${m.sub ? `<div class="sub">or rent from ${inr(m.sub)}/month</div>` : ''}
       <div class="acts"><button class="btn sm" data-add="${esc(m.id)}">Add to inquiry</button><a class="btn ghost sm" href="#m-${esc(m.id)}">View details</a></div></div>
   </aside>`;
@@ -781,7 +789,7 @@ function carousel() {
       const cta = sl.go ? `<a class="btn" href="#machines" data-go="${esc(sl.go)}">${esc(sl.cta || 'Shop Now')}</a>` : `<a class="btn" href="${esc(sl.href || '#machines')}">${esc(sl.cta || 'Shop Now')}</a>`;
       return `<div class="sl${i === carIdx ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${sls.length}" ${i === carIdx ? '' : 'aria-hidden="true"'}>
         <${H}${i === 0 ? ' id="hh"' : ''}>${esc(sl.title)}</${H}><p>${esc(sl.text)}</p>${cta}
-        <div class="art${sl.shadow === 'wide' ? ' wide' : ''}">${ph(sl.image, `<span class="ph-label">${esc(sl.title)} image<small>${esc(sl.image)}</small></span>`, sl.alt || sl.title)}</div>
+        <div class="art${sl.shadow === 'wide' ? ' wide' : ''}">${ph(sl.image, `<span class="ph-label">${esc(sl.title)} image<small>${esc(sl.image)}</small></span>`, sl.alt || sl.title, i === 0 ? 'high' : 'eager')}</div>
       </div>`; }).join('')}</div>
     ${sls.length > 1 ? `<button class="nav prev" type="button" data-car="-1" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
     <button class="nav next" type="button" data-car="1" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>

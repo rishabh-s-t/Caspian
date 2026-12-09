@@ -97,3 +97,13 @@ Each machine has its own folder. Photo `1.jpg` is the card photo, so use the fro
 | Canon NPG-59 Toner | Brand new | `public/assets/machines/canon-npg-59/` | 1 front |
 
 **New machine added in the admin later?** Its folder is `public/assets/machines/<id>/`. The id is the last part of the machine's page address, e.g. `#m-canon-ir-5050` → `canon-ir-5050`.
+
+## Fast-loading photos
+
+After adding or replacing any photo (PNG or JPG), run:
+
+```
+npm run images
+```
+
+It writes a small `.webp` copy next to each photo (usually 90% smaller, max 1000 px wide), which the site loads first. Commit both files. Logos, favicons and icons are left alone.
