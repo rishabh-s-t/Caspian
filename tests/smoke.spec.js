@@ -169,3 +169,16 @@ test('home shows trust cards, why-choose-us stats and reviews, no mock-up note',
   await expect(page.getByText('Mock-up with sample machines')).toHaveCount(0);
   await expect(page.locator('#home-why .photos')).toHaveCount(0);
 });
+
+test('home rent block, refurbished at ₹1 without savings maths, no old sections', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#home-rent .rent-hero')).toBeVisible();
+  await expect(page.locator('#home-rent .rc').first()).toBeVisible();
+  await expect(page.getByText('Refurbished or brand new')).toHaveCount(0);
+  await expect(page.getByText('Buy it, or rent it')).toHaveCount(0);
+  await expect(page.getByText('Struck-out prices')).toHaveCount(0);
+  await expect(page.locator('#home-machines .badge.ref')).toHaveCount(0);
+  const ref = page.locator('#home-machines .card', { hasText: 'Refurbished ·' }).first();
+  await expect(ref.locator('.price .now')).toHaveText('₹1');
+  await expect(ref.locator('.price .save')).toHaveCount(0);
+});
